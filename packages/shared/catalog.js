@@ -1,0 +1,7 @@
+export const fixtures = [
+{id:'demo-1',type:'event',title:'Sample Lantern Festival',region:'Seoul',start:'2026-12-20',end:'2026-12-31',description:'Illustrative event record, not a real listing.',updated:'2026-12-20'},
+{id:'demo-2',type:'event',title:'Sample Winter Exhibition',region:'Busan',start:'2027-01-02',end:'2027-01-10',description:'Illustrative event record.',updated:'2026-12-20'},
+{id:'demo-3',type:'place',title:'Sample Cultural Museum',region:'Seoul',description:'Illustrative destination record.',updated:'2026-12-19'}];
+export function todayKst(now=new Date()){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(now)}
+export function eventStatus(x,today=todayKst()){return today<x.start?'upcoming':today>(x.end||x.start)?'ended':'ongoing'}
+export function searchCatalog(rows,{type='event',q='',region='',offset=0,limit=12,today=todayKst()}={}){const rank={ongoing:0,upcoming:1,ended:2};const items=rows.filter(x=>x.type===type&&(!region||x.region===region)&&[x.title,x.region].join(' ').toLowerCase().includes(q.toLowerCase())).sort((a,b)=>type==='event'?rank[eventStatus(a,today)]-rank[eventStatus(b,today)]||a.start.localeCompare(b.start)||a.id.localeCompare(b.id):Number(Boolean(b.image))-Number(Boolean(a.image))||b.updated.localeCompare(a.updated)||a.id.localeCompare(b.id));return {items:items.slice(offset,offset+limit),total:items.length,nextOffset:offset+limit<items.length?offset+limit:null}}
