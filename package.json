@@ -1,0 +1,17 @@
+{
+  "name": "codeit-advanced-travel",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "dev:api": "node apps/api/server.js",
+    "dev:web": "node apps/web/server.js"
+  }
+}
