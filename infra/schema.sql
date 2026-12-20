@@ -5,3 +5,18 @@ CREATE TABLE IF NOT EXISTS catalog (
  CHECK(type <> 'event' OR start_date IS NOT NULL)
 );
 CREATE INDEX IF NOT EXISTS catalog_type_visible ON catalog(type,visible);
+-- Korean TourAPI raw staging: NEVER serve from public catalog until translation is validated.
+CREATE TABLE IF NOT EXISTS tour_source (
+ source_id TEXT PRIMARY KEY,
+ category TEXT NOT NULL CHECK(category IN ('event','place')),
+ title_ko TEXT NOT NULL,
+ address_ko TEXT,
+ region_en TEXT NOT NULL,
+ start_date TEXT,
+ end_date TEXT,
+ image_url TEXT,
+ source_modified_on TEXT NOT NULL,
+ translation_status TEXT NOT NULL DEFAULT 'pending' CHECK(translation_status IN ('pending','translated','failed')),
+ imported_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS tour_source_translation_status ON tour_source(translation_status);
