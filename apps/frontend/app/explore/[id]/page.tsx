@@ -14,7 +14,7 @@ export default async function DetailPage({ params }: { params: Promise<{ id: str
   let unavailable = false;
   let missing = false;
   try {
-    const response = await fetch(`${apiBase}/catalog/${encodeURIComponent(id)}`, { cache: 'no-store', signal: AbortSignal.timeout(2500) });
+    const response = await fetch(`${apiBase}/catalog/${encodeURIComponent(id)}?lang=${locale}`, { cache: 'no-store', signal: AbortSignal.timeout(2500) });
     if (response.status === 404) missing = true;
     if (!response.ok && !missing) throw new Error('Local API unavailable');
     if (!missing) item = (await response.json()) as CatalogItem;
@@ -28,14 +28,14 @@ export default async function DetailPage({ params }: { params: Promise<{ id: str
   </section>;
   return <article aria-labelledby="detail-title">
     <a href={`/explore?type=${item.type}`}>← {t(item.type === 'event' ? 'Back to events' : 'Back to places')}</a>
-    <div className={detailHero}><div><p className={catalogMeta}>{t(item.type === 'event' ? 'FESTIVAL / EVENT' : 'DESTINATION')} · {item.region}</p>
+    <div className={detailHero}><div><p className={catalogMeta}>{t(item.type === 'event' ? 'FESTIVAL / EVENT' : 'DESTINATION')} · {t(item.region)}</p>
     <h1 id="detail-title" className={title}>{item.title}</h1>
     <p className={description}>{t('Illustrative sample only. Dates and descriptions are not verified travel information.')}</p></div>
     <div className={item.type === 'event' ? cardMedia : placeMedia} aria-label="Illustration placeholder, not a real photograph">{t(item.type === 'event' ? 'DISCOVER AN EVENT' : 'DISCOVER A PLACE')}</div></div>
     <section className={catalogCard}>
       <h2>{t(item.type === 'event' ? 'About this event' : 'About this place')}</h2>
       {item.start && <p><strong>{t("Dates:")}</strong> {item.start}{item.end && item.end !== item.start ? ` – ${item.end}` : ''}</p>}
-      <p><strong>{t("Region:")}</strong> {item.region}</p>
+      <p><strong>{t("Region:")}</strong> {t(item.region)}</p>
       <p>{item.description || t('No description available.')}</p>
     </section>
     <section className={catalogNotice}><h2>{t('Planning your visit')}</h2><p>{t('Maps, bookings, and comments are not connected in this prototype.')}</p></section>

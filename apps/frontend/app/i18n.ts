@@ -22,7 +22,7 @@ const translations: Record<string, string> = {
   'Explore places in Korea.': '한국의 여행지를 둘러보세요.',
   'Browse local prototype records. These are synthetic samples, not verified events or bookings.': '현재 목록은 검증된 실제 행사나 예약 정보가 아닌 예시 데이터입니다.',
   'Festivals & events': '축제·행사', 'Places': '여행지', 'Search': '검색', 'Region': '지역',
-  'All regions': '전체 지역', 'Search destinations': '여행지 검색', 'Clear filters': '조건 초기화',
+  'All regions': '전체 지역', 'Seoul': '서울', 'Busan': '부산', 'Search destinations': '여행지 검색', 'Clear filters': '조건 초기화',
   'Local catalog is not connected': '로컬 목록 API가 연결되지 않았습니다',
   'Start the local API with': '로컬 API를 실행하세요:', 'then refresh this page. No live data has been fetched.': '실행 후 새로고침하세요. 실제 데이터는 가져오지 않았습니다.',
   'No matching samples. Try another search.': '검색 결과가 없습니다. 다른 조건으로 검색해 보세요.',
