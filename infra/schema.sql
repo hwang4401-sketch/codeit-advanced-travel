@@ -20,3 +20,13 @@ CREATE TABLE IF NOT EXISTS tour_source (
  imported_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS tour_source_translation_status ON tour_source(translation_status);
+
+-- Drafts and explicit review are separate from source ingestion; no automatic publication.
+CREATE TABLE IF NOT EXISTS tour_translation (
+ source_id TEXT PRIMARY KEY REFERENCES tour_source(source_id),
+ source_revision TEXT NOT NULL,
+ review_token TEXT NOT NULL,
+ title_en TEXT NOT NULL CHECK(length(trim(title_en)) > 0),
+ review_status TEXT NOT NULL DEFAULT 'draft' CHECK(review_status IN ('draft','approved')),
+ reviewed_at TEXT
+);
