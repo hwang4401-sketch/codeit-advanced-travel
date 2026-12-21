@@ -8,24 +8,28 @@ export async function collectPreview(client, {today = todayKst(), pageLimit = 1,
     {operation:'areaBasedList2', params:{contentTypeId:'12'}, typeHint:'place'},
     {operation:'areaBasedList2', params:{contentTypeId:'14'}, typeHint:'place'}
   ];
-  const summary = {calls:0, fetched:0, accepted:0, skipped:0, staged:0};
+  const summary = {calls:0, fetched:0, accepted:0, skipped:0, duplicates:0, staged:0};
+  const unique = new Map();
   for (const task of tasks) {
     for (let pageNo = 1; pageNo <= pageLimit; pageNo++) {
       const response = await client.getPage(task.operation, {...task.params, pageNo, numOfRows:rowsPerPage});
       summary.calls++;
-      const accepted = [];
       for (const item of response.items) {
         summary.fetched++;
         try {
           const row = normalizeTourItem(item, {}, task.typeHint);
           if (row.type === 'event' && row.end < today) { summary.skipped++; continue; }
-          accepted.push(row);
-          summary.accepted++;
+          const prior = unique.get(row.sourceId);
+          if (prior) summary.duplicates++;
+          if (!prior || row.sourceModifiedAt > prior.sourceModifiedAt) unique.set(row.sourceId,row);
         } catch { summary.skipped++; }
       }
-      if (onBatch && accepted.length) { await onBatch(accepted); summary.staged += accepted.length; }
       if (response.items.length === 0 || pageNo * rowsPerPage >= response.totalCount) break;
     }
   }
+  const accepted = [...unique.values()];
+  summary.accepted = accepted.length;
+  // A failed page never writes a partial collection. The repository writes this single batch transactionally.
+  if (onBatch && accepted.length) { await onBatch(accepted); summary.staged = accepted.length; }
   return summary;
 }
