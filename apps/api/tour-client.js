@@ -29,9 +29,12 @@ export function createTourClient({serviceKey = process.env.TOUR_API_KEY, fetchIm
     catch { throw new TourApiError(operation + ' non-JSON response', 'format'); }
     const header = data?.response?.header;
     if (header?.resultCode !== '0000') throw new TourApiError(operation + ' API result ' + String(header?.resultCode ?? 'unknown'), 'api');
-    const body = data.response?.body ?? {};
-    const item = body.items?.item;
-    return {items: Array.isArray(item) ? item : item ? [item] : [], totalCount: Number(body.totalCount ?? 0), pageNo, numOfRows};
+    const body = data.response?.body;
+    const totalCount = Number(body?.totalCount);
+    const item = body?.items?.item;
+    const items = Array.isArray(item) ? item : item ? [item] : [];
+    if (body?.totalCount == null || !Number.isSafeInteger(totalCount) || totalCount < 0 || items.some(x=>!x || typeof x !== 'object' || Array.isArray(x)) || (totalCount > 0 && pageNo <= Math.ceil(totalCount/numOfRows) && items.length === 0)) throw new TourApiError(operation + ' invalid response body', 'format');
+    return {items,totalCount,pageNo,numOfRows};
   }
   return {getPage, get callCount() { return calls; }};
 }
