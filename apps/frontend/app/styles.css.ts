@@ -27,3 +27,10 @@ export const searchInput = style({ border: '1px solid #cbd8d2', borderRadius: 14
 export const searchButton = style({ border: 0, borderRadius: 14, padding: '14px 22px', background: '#155f50', color: '#fff', fontWeight: 800, cursor: 'pointer', alignSelf: 'end' });
 export const tabLink = style({ borderRadius: 24, border: '1px solid #d5e3dc', padding: '12px 18px', color: '#155f50', textDecoration: 'none', fontWeight: 700, selectors: { '&[aria-current="page"]': { background: '#155f50', color: '#fff' } } });
 export const detailHero = style({ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 30, alignItems: 'center', margin: '32px 0' });
+export const heroLayout = style({ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))', alignItems: 'center', gap: 44 });
+export const heroPanel = style({ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 10, marginBottom: 10 });
+export const sectionWrap = style({ margin: '70px 0' });
+export const sectionHeading = style({ fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '-0.04em', marginTop: 8 });
+export const featureGrid = style({ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: 24 });
+export const featureCard = style({ padding: 22, border: '1px solid #e0e9e4', borderRadius: 24, lineHeight: 1.65, background: '#fff' });
+export const statsStrip = style({ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 28, padding: 32, background: '#f1f4ed', borderRadius: 24, marginBottom: 60 });

@@ -22,7 +22,8 @@ test('frontend provides accessible navigation and API-backed catalog', () => {
   assert.match(layout, /Skip to main content/);
   assert.match(layout, /id="main-content"/);
   assert.match(layout, /aria-label="Primary"/);
-  assert.match(read('app/page.tsx'), /sample content/);
+  assert.match(read('app/page.tsx'), /sample listings only/);
+  assert.match(read('app/page.tsx'), /role="search"/);
   assert.match(read('app/explore/page.tsx'), /\/catalog\?/);
   assert.match(read('app/explore/page.tsx'), /role="search"/);
   assert.match(read('app/explore/page.tsx'), /encodeURIComponent\(item.id\)/);
