@@ -14,7 +14,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   const q = (params.q || '').slice(0, 100);
   const region = ['Seoul', 'Busan'].includes(params.region || '') ? params.region! : '';
   const offset = /^\d+$/.test(params.offset || '') ? Math.min(Number(params.offset), 10000) : 0;
-  const query = new URLSearchParams({ type, q, region, offset: String(offset) });
+  const query = new URLSearchParams({ type, q, region, offset: String(offset), lang: locale });
   const categoryUrl = (category: string) => `/explore?${new URLSearchParams({ type: category, q, region })}`;
   const prevOffset = Math.max(0, offset - 12);
   let result: CatalogResponse | null = null;
