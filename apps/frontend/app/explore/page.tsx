@@ -1,0 +1,47 @@
+import { action, catalogCard, catalogGrid, catalogMeta, catalogNotice, catalogToolbar, description, title } from '../styles.css';
+
+type CatalogItem = { id: string; type: 'event' | 'place'; title: string; region: string; start?: string; end?: string; description?: string };
+type CatalogResponse = { items: CatalogItem[]; total: number; nextOffset: number | null };
+type Query = { type?: string; q?: string; region?: string; offset?: string };
+const apiBase = process.env.NORI_API_BASE_URL || 'http://127.0.0.1:4000';
+
+export default async function ExplorePage({ searchParams }: { searchParams: Promise<Query> }) {
+  const params = await searchParams;
+  const type = params.type === 'place' ? 'place' : 'event';
+  const q = (params.q || '').slice(0, 100);
+  const region = ['Seoul', 'Busan'].includes(params.region || '') ? params.region! : '';
+  const offset = /^\d+$/.test(params.offset || '') ? Math.min(Number(params.offset), 10000) : 0;
+  const query = new URLSearchParams({ type, q, region, offset: String(offset) });
+  let result: CatalogResponse | null = null;
+  try {
+    const response = await fetch(`${apiBase}/catalog?${query}`, { cache: 'no-store', signal: AbortSignal.timeout(2500) });
+    if (response.ok) result = (await response.json()) as CatalogResponse;
+  } catch {
+    // The independent local API may not be running; never present invented live listings.
+  }
+  return <section aria-labelledby="explore-title">
+    <p className={catalogMeta}>NORi / DISCOVER</p>
+    <h1 id="explore-title" className={title}>Explore {type === 'event' ? 'festivals' : 'places'} in Korea.</h1>
+    <p className={description}>Browse local prototype records. These are synthetic samples, not verified events or bookings.</p>
+    <nav className={catalogToolbar} aria-label="Catalog category">
+      <a href="/explore?type=event" aria-current={type === 'event' ? 'page' : undefined}>Festivals & events</a>
+      <a href="/explore?type=place" aria-current={type === 'place' ? 'page' : undefined}>Places</a>
+    </nav>
+    <form action="/explore" className={catalogToolbar} role="search">
+      <input type="hidden" name="type" value={type} />
+      <label>Search <input name="q" defaultValue={q} placeholder="Search destinations" maxLength={100} /></label>
+      <label>Region <select name="region" defaultValue={region}><option value="">All regions</option><option value="Seoul">Seoul</option><option value="Busan">Busan</option></select></label>
+      <button type="submit">Search</button>
+    </form>
+    {!result ? <div role="status" className={catalogNotice}><h2>Local catalog is not connected</h2><p>Start the local API with <code>npm run dev:api</code>, then refresh this page. No live data has been fetched.</p></div> :
+      <><p role="status">{result.total} sample {result.total === 1 ? 'result' : 'results'}</p>
+      <div className={catalogGrid}>{result.items.map(item => <article className={catalogCard} key={item.id}>
+        <p className={catalogMeta}>{item.type === 'event' ? 'FESTIVAL / EVENT' : 'DESTINATION'} · {item.region}</p>
+        <h2><a href={`/explore/${encodeURIComponent(item.id)}`}>{item.title}</a></h2>
+        {item.start && <p>{item.start}{item.end && item.end !== item.start ? ` – ${item.end}` : ''}</p>}
+        <p>{item.description}</p>
+      </article>)}</div>
+      {result.items.length === 0 && <p>No matching samples. Try another search.</p>}
+      {result.nextOffset !== null && <a className={action} href={`/explore?${new URLSearchParams({ type, q, region, offset: String(result.nextOffset) })}`}>Next page</a>}</>}
+  </section>;
+}
