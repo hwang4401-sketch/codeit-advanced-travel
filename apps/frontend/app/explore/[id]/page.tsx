@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { action, catalogCard, catalogMeta, catalogNotice, description, title } from '../../styles.css';
+import { action, cardMedia, catalogCard, catalogMeta, catalogNotice, description, detailHero, placeMedia, title } from '../../styles.css';
 
 type CatalogItem = { id: string; type: 'event' | 'place'; title: string; region: string; start?: string; end?: string; description?: string; image?: string | null };
 const apiBase = process.env.NORI_API_BASE_URL || 'http://127.0.0.1:4000';
@@ -25,9 +25,10 @@ export default async function DetailPage({ params }: { params: Promise<{ id: str
   </section>;
   return <article aria-labelledby="detail-title">
     <a href={`/explore?type=${item.type}`}>← Back to {item.type === 'event' ? 'events' : 'places'}</a>
-    <p className={catalogMeta}>{item.type === 'event' ? 'FESTIVAL / EVENT' : 'DESTINATION'} · {item.region}</p>
+    <div className={detailHero}><div><p className={catalogMeta}>{item.type === 'event' ? 'FESTIVAL / EVENT' : 'DESTINATION'} · {item.region}</p>
     <h1 id="detail-title" className={title}>{item.title}</h1>
-    <p className={description}>Illustrative sample only. Dates and descriptions are not verified travel information.</p>
+    <p className={description}>Illustrative sample only. Dates and descriptions are not verified travel information.</p></div>
+    <div className={item.type === 'event' ? cardMedia : placeMedia} aria-label="Illustration placeholder, not a real photograph">{item.type === 'event' ? 'DISCOVER AN EVENT' : 'DISCOVER A PLACE'}</div></div>
     <section className={catalogCard}>
       <h2>About this {item.type}</h2>
       {item.start && <p><strong>Dates:</strong> {item.start}{item.end && item.end !== item.start ? ` – ${item.end}` : ''}</p>}
