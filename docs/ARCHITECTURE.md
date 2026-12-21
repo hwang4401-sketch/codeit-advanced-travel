@@ -1,7 +1,31 @@
-# 기술 설계 — 개인 실험 기준
+# 기술 설계 — 개인 MVP 기준
 
-apps/web: 화면, apps/api: 서버, packages/shared: 공통 계약, packages/ui: UI 후보, infra: 배포 및 로컬 인프라 후보.
+## 구성
 
-현재 Node 내장 HTTP와 npm workspaces로 실행 경계를 확인한다. Next.js, TypeScript, GraphQL, PostgreSQL/Prisma, Docker는 팀 계약 확인 후 선택한다. 현재 HTTP 상태 확인은 제품 REST API 채택을 의미하지 않는다.
+- `apps/frontend`: Next.js App Router, React, TypeScript, Vanilla Extract 화면.
+- `apps/api`: Node.js 내장 HTTP 기반 로컬 API, TourAPI 수집 및 번역 검수 로직.
+- `apps/web`: 기존 HTML/CSS 프로토타입. 비교 및 회귀 검증용으로 유지.
+- `packages/shared`: 공통 목록 검색·날짜·언어 처리 및 상태 계약.
+- `packages/ui`: 공용 UI 확장 후보. 아직 구현 없음.
+- `infra`: SQLite 스키마 및 향후 인프라 구성 후보.
+- `scripts`: 승인된 수집과 로컬 검수 명령, `test`: 자동화 검증.
 
-공통 계약 검토: 콘텐츠 ID/유형/날짜/언어/이미지, 목록과 상세 응답, 인증 및 댓글 권한, 수집 중복/실패, 디자인 토큰, 환경변수 및 배포, 검색 등록. 계약 변경은 DECISIONS.md와 테스트에 반영한다.
+[전체 폴더 구조](PROJECT_STRUCTURE.md)를 참고합니다.
+
+## 데이터 흐름
+
+```mermaid
+flowchart LR
+    A[TourAPI] --> B[수집 및 유효성 검사]
+    B --> C[(한국어 원문 임시 저장)]
+    C --> D[영어 제목 초안 및 검수]
+    D --> E[검수 완료 데이터 선택적 조회]
+    F[예시 데이터] --> G[기본 로컬 API]
+    G --> H[Next.js 화면]
+```
+
+현재 기본 실행은 예시 데이터만 제공하며 실제 API 호출이나 공개 데이터 전환은 승인되지 않았습니다.
+
+## 팀 공통 계약 검토
+
+npm Workspaces와 로컬 HTTP, SQLite는 현재 검증용 선택입니다. 팀 공통 NestJS, GraphQL, PostgreSQL/Prisma, pnpm, Turborepo, Docker, 클라우드 배포는 합의 후 별도 적용합니다. 공통 계약은 콘텐츠 ID·유형·날짜·언어·이미지, 목록·상세 응답, 인증 및 댓글 권한, 실패·중복 처리, 디자인 토큰, 환경변수 및 배포를 검토하고 [결정 기록](DECISIONS.md)과 테스트에 반영합니다.

@@ -1,3 +1,14 @@
-# Nori design direction (personal proposal)
+# Nori 디자인 방향 — 검토용 제안
 
-Based on the team discovery flow S01–S04 and DISC-02–05: event list first, no separate landing. Airbnb-inspired exploration: restrained white canvas, centered pill search, category tabs, image-first cards, consistent detail hierarchy. Original Nori identity, teal accent #087e70, neutral ink #222, muted #717171, 16px image radius, 24px grid gap. Responsive auto-fill grid and single column on narrow screens. Accessible names, keyboard focus, active category, empty and error states. No fake photos: missing image placeholder until verified TourAPI assets. Guest label, map and comments are explicitly not connected. Pagination currently next-page navigation, not final append-more behavior. Team design/Figma approval, actual imagery, login, maps and comments remain pending. No claim of final team design.
+## 설계 원칙
+
+- 축제와 여행지를 자유롭게 탐색할 수 있도록 이미지 중심 카드, 가운데 검색창, 카테고리 탭, 일관된 상세 정보 계층을 구성합니다.
+- Nori 고유의 시각적 정체성을 유지합니다. 흰 배경, 청록 강조색 `#087e70`, 기본 글자색 `#222`, 보조 글자색 `#717171`, 이미지 모서리 16px, 카드 간격 24px를 초기 디자인 기준으로 사용했습니다.
+- 좁은 화면에서는 단일 열로 전환하고, 화면 너비에 따라 카드 배치를 조정합니다.
+- 접근 가능한 이름, 키보드 포커스, 현재 카테고리 표시, 빈 결과 및 오류 상태를 고려합니다.
+
+## 현재 구현 및 미확정 사항
+
+현재 독립 MVP에는 별도 메인 화면과 축제·여행지 탐색 화면이 있습니다. 홈을 축제 목록으로 통합하는 방안은 팀 계약 검토 항목이며 확정 디자인으로 주장하지 않습니다.
+
+실제 사진 대신 예시용 표시를 사용합니다. 지도·댓글·로그인·예약은 연결되지 않았습니다. 페이지 이동은 이전/다음 방식이며 추가 불러오기 방식은 미확정입니다. 팀 Figma 및 디자인 합의, 실제 이미지 사용 조건, 실기기 접근성·반응형 확인 후 최종 반영합니다.

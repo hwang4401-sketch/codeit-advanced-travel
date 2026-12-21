@@ -1,23 +1,25 @@
-# 10X individual MVP parity review — 2026-12-21
+# 팀 공통 계약 점검 — 검토용
 
-Source: https://github.com/Arden-Sol/temp-project (main) — inspected README, docs/overview.md, docs/architecture.md, docs/tasks/2 and 10, API and web package manifests, TourAPI client. Reference only; **no code copied**. A repository containing code does not prove all features work or are deployed.
+개인 MVP와 팀 공통 구현 방향을 비교하기 위한 점검 문서입니다. 아래 요구사항과 기술 후보는 기존 검토 기록을 정리한 것이며 최신 팀 합의 여부는 별도 확인해야 합니다.
 
-| Layer | Kim Ha-gyeong reference | Our current verified basis | Gap |
-| --- | --- | --- | --- |
-| Tooling | pnpm 12, Turbo 2, TypeScript 7, lint/Prettier/Vitest | npm workspaces, Node 22 tests | High |
-| Web | Next.js 16 App Router, React 19, vanilla-extract, GraphQL codegen | HTML/CSS Node server | High |
-| API | NestJS 12, Apollo GraphQL, Zod | node:http JSON endpoints | High |
-| DB | PostgreSQL 17, Prisma 8 RC and migrations | SQLite prototype, raw TourAPI staging | High |
-| Infra | Docker, Pulumi, AWS ECS/CloudFront/RDS design, Vercel | local-only | High |
-| Data | KorService2 collection, translation code | explicit-call bounded TourAPI client/staging, no live key | High |
-| UX | event/place listing, content detail, auth/comments components | listing/detail search and design prototype | High |
+| 영역 | 현재 개인 MVP | 공통 계약 검토 항목 |
+|---|---|---|
+| 도구 | npm Workspaces, Node.js 테스트 | pnpm, Turborepo, 공통 린트·포맷·테스트 |
+| 화면 | Next.js App Router, React, TypeScript, Vanilla Extract | 팀 Figma, 공통 컴포넌트, GraphQL 코드 생성 |
+| API | Node.js 내장 HTTP | NestJS, Apollo GraphQL, Zod 등 팀 기술 합의 |
+| DB | SQLite 임시 저장 | PostgreSQL/Prisma 및 마이그레이션 |
+| 인프라 | 로컬 실행 | Docker, 클라우드 및 배포 구조 |
+| 데이터 | 국문 TourAPI 수집 준비, 번역 검수 | 실제 인증·수집·자동 번역·공개 정책 |
+| 사용자 경험 | 예시 탐색·상세·한영 전환 | 이미지, 인증, 댓글, 지도, 접근성 |
 
-## Team contract corrections (latest reference 2026-12-19)
-- No separate landing and no cross-category search. Home = Events. Places is its own tab.
-- Event list hides ended/private/untranslated; detail of ended events still exists. 17-region and overlapping date filters.
-- Google Maps external link only; embedded map is phase two. Comments likes and content view counts are in phase one.
-- Korean TourAPI is the sole source; Google Cloud NMT translation chosen. No paid translation without separate approval.
-- Production choices belong to the team. This individual repo must not silently redefine framework, DB schema, GraphQL, auth, or deploy contracts.
+## 기존 계약 검토 항목 (2026-12-19 기준, 재확인 필요)
 
-## Recommended gate
-API key application/approval → small verified TourAPI sample and rights review → PostgreSQL/GraphQL contract and independently implemented Next/Nest frontend/backend → full flow tests → team code review. Never transplant a teammate's implementation without attribution and consent.
+- 홈은 축제 목록, 여행지는 별도 탭으로 구성하며 통합 검색과 별도 랜딩 범위를 재확인합니다. 현재 개인 MVP에는 랜딩이 존재합니다.
+- 종료·비공개·미번역 행사 목록 노출 제한, 종료 행사 상세, 17개 지역 및 기간 겹침 조건을 검토합니다.
+- 지도는 우선 외부 Google Maps 링크, 내장 지도는 후속 범위로 검토합니다. 댓글·좋아요·조회수 범위는 팀에서 확정합니다.
+- 국문 TourAPI를 원본으로 사용하고 Google Cloud NMT 번역을 검토하되 실제 유료 호출은 별도 승인으로 관리합니다.
+- 프레임워크, DB, GraphQL, 인증과 배포 계약은 팀 합의 없이 확정하지 않습니다.
+
+## 검토 순서
+
+인증키 승인 → 제한된 실제 응답 및 이용권 확인 → 공통 데이터·API 계약 → 독립 구현 및 통합 검증 → 팀 리뷰 순서로 진행합니다.
