@@ -1,16 +1,51 @@
-# Nori — 개인 MVP 실험 저장소
+# Nori — 한국 여행 탐색 서비스 MVP
 
-10X 여행 플랫폼의 개인 구현 및 팀 비교용 공개 저장소입니다. 팀 공식 저장소나 확정 명세가 아닙니다.
+외국인 여행객이 한국의 축제와 여행지를 탐색하는 독립적인 검토용 MVP입니다. 팀 공식 저장소 또는 최종 합의된 명세는 아닙니다.
 
-## 실행
-Node.js 22, npm 10 기준. `npm test`로 계약 샘플을 검증하고 `npm run dev:api`로 4000번 포트의 로컬 상태 API를 실행합니다. `npm run dev:web`으로 3000번 포트의 임시 화면을 실행합니다. 외부 API나 DB는 호출하지 않습니다.
+## 로컬 실행
 
-## 협업 문서
-- [AGENTS.md](AGENTS.md): 개발 및 AI 작업 규칙
-- [MVP 범위](docs/MVP.md)
-- [기술 설계](docs/ARCHITECTURE.md)
-- [협업 절차](docs/CONTRIBUTING.md)
-- [결정 기록](docs/DECISIONS.md)
-- [통합 검증](docs/TESTING.md)
+Node.js 22 이상과 npm이 필요합니다. 실제 개발·검증은 macOS의 Node.js 26.7.0, npm 11.19.0에서 진행했습니다.
 
-팀원은 GitHub Issues 또는 PR로 의견을 제안할 수 있습니다. 실제 팀 합의 후 공식 저장소에 반영합니다.
+```bash
+npm ci
+npm test
+```
+
+터미널을 두 개 열고 각각 실행합니다.
+
+```bash
+# 터미널 1: 로컬 API (4000번 포트)
+npm run dev:api
+
+# 터미널 2: Next.js 프론트엔드 (3100번 포트)
+npm run dev -w @nori/frontend
+```
+
+- 메인 화면: http://localhost:3100
+- 축제·여행지 탐색: http://localhost:3100/explore
+- 예시 상세: http://localhost:3100/explore/demo-1
+- API 상태: http://127.0.0.1:4000/health
+- 기존 프로토타입: 별도 터미널에서 `npm run dev:web` (3000번 포트)
+
+기본 실행은 예시 데이터만 사용하며 실제 TourAPI 및 유료 AI 서비스를 호출하지 않습니다.
+
+## 현재 구현과 후속 범위
+
+- 구현: 메인 화면, 목록·검색·지역 필터·상세, 한·영 전환, 오류·빈 상태 처리.
+- 구현: TourAPI 수집 준비, 원문 임시 저장, 중복 및 실패 방지, 영어 제목 초안·검수, 검수 완료 데이터의 선택적 로컬 조회.
+- 미완료: 실제 API 인증 및 응답 검증, 자동 번역·AI 정보 가공, 실제 이미지·지도·인증·댓글, 팀 공통 DB와 배포.
+- 검증: 2026-12-21 기준 자동화 테스트 22개 통과, TypeScript 검사 통과. 실제 기기 시각 검수 및 운영 검증은 별도입니다.
+
+## 문서 안내
+
+| 목적 | 문서 |
+|---|---|
+| 처음 보는 개발자 | [폴더 구조 및 역할](docs/PROJECT_STRUCTURE.md), [작업 규칙](AGENTS.md) |
+| 기획·디자인 | [MVP 범위](docs/MVP.md), [디자인 방향](DESIGN.md), [관광 목록·상세](docs/CATALOG.md) |
+| 기술 설계 | [아키텍처](docs/ARCHITECTURE.md), [데이터 처리](docs/DATA.md), [프론트엔드 전환](docs/FRONTEND_MIGRATION_PLAN.md) |
+| 외부 데이터 | [TourAPI 인증키 준비](docs/API_KEY_SETUP.md) |
+| 고도화 제안 | [AI 관광정보 가공](docs/AI_ENRICHMENT_PLAN.md) |
+| 팀 검토 | [팀 계약 점검](docs/TEAM_COMPARISON.md), [결정 기록](docs/DECISIONS.md) |
+| 협업·검증 | [협업 절차](docs/CONTRIBUTING.md), [검증 기준](docs/TESTING.md) |
+
+기능별 브랜치와 PR을 통해 검토하고, 팀 공식 저장소 반영은 팀 합의 후 별도로 진행합니다.

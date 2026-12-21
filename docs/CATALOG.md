@@ -1,3 +1,10 @@
-# Catalog vertical slice
+# 관광 목록 및 상세 조회
 
-Personal prototype: DISC-02/03/05 and DETAIL-01 partial. Synthetic fixtures only; no actual TourAPI data. Local HTTP adapter is temporary, not a team REST decision. KST status, search, region, type, detail, missing/empty/error handling. Ended-event visibility and region filter are provisional. Next: verify team schema, TourAPI credentials and response, persistent DB, GraphQL, images and pagination UI. No external requests or deployment.
+## 현재 구현
+
+- 축제·여행지 목록, 제목과 지역명 검색, 지역 필터, 페이지 이동.
+- 상세 조회, 존재하지 않는 ID의 404 응답, 빈 목록과 API 연결 실패 안내.
+- 한국 시간 기준 축제 상태 정렬, 한국어·영어 예시 제목 및 설명 전환.
+- 검수 완료 원문·영어 제목만 선택적 로컬 API에서 조회하는 구조.
+
+현재 로컬 HTTP는 검토용 계약이며 실제 TourAPI 데이터는 미연동입니다. 종료 행사 노출, 전체 17개 지역 필터, 날짜 겹침 조건, 이미지와 지도 정책은 팀 요구사항에 맞춰 보완합니다. 목록·상세 계약 및 화면을 검증한 후 GraphQL 등 팀 합의 구조로 전환합니다.

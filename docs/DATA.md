@@ -1,19 +1,32 @@
-# Data layer — personal prototype
+# 데이터 처리 구조 — 개인 MVP
 
-SQLite (Node 22 experimental built-in) is a temporary local verification database, not a team PostgreSQL decision. Schema and transactional upsert tests use synthetic fixtures. The TourAPI adapter maps provisional Korean TourAPI field names; actual response, event endpoint, English translation, area codes, quota and credentials are unverified. No network call has been made. Never publish credentials. Next: verify official API response with authorized key, agree PostgreSQL/GraphQL contracts, implement persistent ingestion and sync policies.
+SQLite는 로컬 검증용 DB이며 팀에서 PostgreSQL을 채택한다면 별도 전환이 필요합니다. 모의 응답과 예시 데이터로 스키마와 트랜잭션을 검증했고 실제 TourAPI 응답·지역 코드·인증키·이용 한도는 아직 확인하지 않았습니다.
 
+## 수집 및 임시 저장
 
-## Staging reliability gate
-- All bounded collection queries must succeed before writing a single transactional batch; a failed page does not change staging.
-- Invalid dates and unsupported explicit content types are rejected. Missing event end dates use the start date; invalid supplied end dates are rejected.
-- Duplicate source IDs in one run retain the newest source modification timestamp; existing newer records are never overwritten by older ones. A same-day modification retains the source time (source time, without assuming or converting its timezone). Legacy date-only rows remain readable.
-- Preview counts: fetched = accepted (unique valid IDs) + skipped (invalid/expired) + duplicates (additional valid rows). Staged is the number of unique rows submitted for transactional storage, not necessarily the number of changed/new database rows.
-- No untranslated staged record is exposed by the public catalog. Tests verify persistence across SQLite reopen, failed collection isolation, and no live traffic. Actual TourAPI response shape and credentials still require authorized live verification.
+- 제한된 수집 요청이 모두 성공해야 단일 트랜잭션으로 저장합니다. 중간 페이지가 실패하면 부분 데이터가 저장되지 않습니다.
+- 유효하지 않은 날짜 또는 지원하지 않는 명시적 콘텐츠 유형을 제외합니다. 행사 종료일이 누락되면 시작일을 사용하고, 잘못된 종료일은 거부합니다.
+- 동일한 원본 ID는 최신 수정 시각을 유지합니다. 오래된 응답이 기존 최신 데이터를 덮어쓰지 못합니다. 수정 시각은 시간대 변환을 가정하지 않고 보존하며 기존 날짜만 기록된 데이터도 읽을 수 있습니다.
+- 수집 건수 관계: `fetched = accepted + skipped + duplicates`. accepted는 유효한 고유 ID, skipped는 오류·기간 만료 레코드, duplicates는 추가 중복 레코드입니다. staged는 저장 트랜잭션에 제출된 고유 건수로 신규/변경 건수와 다를 수 있습니다.
+- 번역 대기 중인 원본은 카탈로그에 제공하지 않습니다. SQLite 재개방 후 저장 유지, 수집 실패 격리, 기본 명령의 외부 요청 차단을 테스트했습니다.
 
-## Translation and review gate
-- New staging drafts store an English title separately from the Korean original. The source revision covers all staged source fields; a changed source requires a new draft and review even when its timestamp is unchanged.
-- Saving a new draft makes it ineligible for serving; an explicit review token is required to approve that exact draft. Writing the same source unchanged preserves approval.
-- The Latin-text check is only a basic input guard. Meaning and factual accuracy require human review; there is no automatic translation or paid service invocation.
-- The opt-in local API factory `createApi({catalogPath, includeReviewedTour:true})` exposes only approved records with current source revisions, in either language, without mixing samples into the staging file or its responses; the normal server still serves sample records only. No public write/review endpoint is introduced.
-- Title-only translation does not invent descriptions, addresses or image rights. Additional fields and the public UI need separate review before enabling real records.
-- Local operator commands (no external calls): `node scripts/review-tour.js list`, `show <id>` to inspect source and obtain its revision, `draft <id> <sourceRevision> "<English title>"` to save and obtain the review token, and `approve <id> <reviewToken>` only after human review. The utility requires an existing ignored `.cache/nori.db`.
+## 번역 및 검수
+
+- 한국어 원문과 영어 제목 초안을 분리하고 원문 전체 필드의 버전을 확인합니다. 동일 수정 시각에도 원문이 변경되면 다시 검수해야 합니다.
+- 초안을 저장하면 조회 대상에서 제외됩니다. 해당 초안의 검수 토큰으로 명시적으로 승인해야 합니다. 동일 원문 재수집 시 기존 승인 상태를 유지합니다.
+- 영문자 포함 검사는 기본 입력 검증일 뿐 번역의 의미나 사실 정확성을 보장하지 않습니다. 자동 번역이나 유료 AI 서비스는 호출하지 않습니다.
+- `createApi({catalogPath, includeReviewedTour:true})`는 명시적으로 선택할 경우에만 현재 원문 버전과 일치하는 검수 완료 레코드를 한·영 조회합니다. 예시 데이터와 임시 DB를 혼합하지 않고 기본 서버는 예시 데이터만 제공합니다. 공개 검수·쓰기 API는 없습니다.
+- 제목 외 설명, 주소 및 이미지 이용 조건은 검증 전이므로 임의로 생성하지 않습니다.
+
+## 로컬 검수 명령
+
+기존 `.cache/nori.db`가 있어야 합니다. 외부 호출을 하지 않습니다.
+
+```bash
+node scripts/review-tour.js list
+node scripts/review-tour.js show <id>
+node scripts/review-tour.js draft <id> <sourceRevision> "<영어 제목>"
+node scripts/review-tour.js approve <id> <reviewToken>
+```
+
+show 명령으로 원문 및 초안을 확인하고 현재 원문 버전을 사용합니다. approve는 사람이 번역의 정확성을 확인한 뒤 실행합니다. 테스트에서는 임시 DB만 사용했습니다. 실데이터 공개, 자동 번역 및 정보 가공은 [AI 고도화 제안](AI_ENRICHMENT_PLAN.md)과 팀 검토를 거쳐 진행합니다.
