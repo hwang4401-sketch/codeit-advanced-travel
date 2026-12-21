@@ -17,3 +17,13 @@ export const catalogToolbar = style({ display: 'flex', gap: 18, alignItems: 'cen
 export const catalogGrid = style({ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 270px), 1fr))', gap: 20, marginTop: 24 });
 export const catalogCard = style({ border: '1px solid #dce8e2', borderRadius: 20, padding: 24, background: '#f8faf7', lineHeight: 1.6 });
 export const catalogNotice = style({ padding: 24, background: '#fff6e8', border: '1px solid #e8d8b8', borderRadius: 16, marginTop: 28 });
+export const cardMedia = style({ display: 'grid', placeItems: 'center', aspectRatio: '4 / 3', borderRadius: 20, background: 'linear-gradient(135deg, #d5e9e1 0%, #a7c9c4 48%, #577e7d 100%)', color: '#234f4b', fontWeight: 800, letterSpacing: '0.14em', fontSize: 13, overflow: 'hidden' });
+export const placeMedia = style([cardMedia, { background: 'linear-gradient(135deg, #f3dfc3 0%, #d9c4ad 48%, #a3a69b 100%)', color: '#65513b' }]);
+export const cardBody = style({ padding: '16px 4px 10px' });
+export const cardLink = style({ color: '#18312e', textDecoration: 'none', selectors: { '&:hover': { textDecoration: 'underline' }, '&:focus-visible': { outline: '3px solid #155f50', outlineOffset: 5, borderRadius: 4 } } });
+export const cardTitle = style({ fontSize: 20, lineHeight: 1.35, letterSpacing: '-0.025em', margin: '8px 0' });
+export const searchField = style({ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13, fontWeight: 700 });
+export const searchInput = style({ border: '1px solid #cbd8d2', borderRadius: 14, padding: '13px 16px', fontSize: 15, minWidth: 180, background: '#fff', color: '#18312e' });
+export const searchButton = style({ border: 0, borderRadius: 14, padding: '14px 22px', background: '#155f50', color: '#fff', fontWeight: 800, cursor: 'pointer', alignSelf: 'end' });
+export const tabLink = style({ borderRadius: 24, border: '1px solid #d5e3dc', padding: '12px 18px', color: '#155f50', textDecoration: 'none', fontWeight: 700, selectors: { '&[aria-current="page"]': { background: '#155f50', color: '#fff' } } });
+export const detailHero = style({ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 30, alignItems: 'center', margin: '32px 0' });
