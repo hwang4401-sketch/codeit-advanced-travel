@@ -28,3 +28,11 @@ Use a dedicated branch for the migration. Make reviewable commits at each verifi
 - Keyboard and responsive checks pass on real browser.
 - API failure and empty results are handled without misleading real-data claims.
 - No API key, user data, or unapproved external call is introduced.
+
+## MacBook verified checkpoint (2026-12-21)
+- MacBook Air (arm64), Node v26.7.0 / npm 11.19.0. Git branch `feat/nori-mac-handoff`.
+- Next frontend on port 3100; local API on port 4000. `npm ci`, typecheck, webpack build and `npm test` passed on Mac.
+- `/explore` now reads `/catalog` with type, text, region and pagination; `/explore/[id]` reads `/catalog/:id`. Missing IDs return 404, API downtime shows a clear unavailable state. API responses and rendered pages were checked with HTTP requests.
+- Data is synthetic, not public travel data. Maps, comments, booking and real images are not connected. Legacy web remains untouched.
+- Meeting decision needed: confirm frontend stack and API ownership, real listing source, detail contract, design parity and review workflow. Do not merge or deploy based on this checkpoint alone.
+- Next: browser-based responsive and keyboard inspection, visual card media and genuine data integration after API approval; verify errors and pagination with richer fixtures.
