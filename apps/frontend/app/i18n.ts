@@ -2,6 +2,12 @@ import { cookies } from 'next/headers';
 export type Locale = 'ko' | 'en';
 export async function getLocale(): Promise<Locale> { return (await cookies()).get('nori_locale')?.value === 'en' ? 'en' : 'ko'; }
 const translations: Record<string, string> = {
+  'Plan a trip':'여행 계획','Find your travel ideas':'나에게 맞는 여행 찾기','Choose a region, interests and travel dates. Suggestions use local sample data, not verified bookings.':'지역·관심사·여행 기간을 선택하세요. 추천은 실제 예약 정보가 아닌 로컬 예시 데이터입니다.',
+  'Interest':'관심사','From':'시작일','To':'종료일','Find recommendations':'여행지 추천 받기','Recommended experiences':'맞춤 추천',
+  'Choose a valid date range of 1–7 days.':'1~7일 이내의 올바른 여행 기간을 선택하세요.',
+  'all':'전체','festival':'축제','exhibition':'전시','museum':'박물관','event':'행사','place':'여행지',
+  'region-match':'선택 지역 일치','interest-match':'관심사 일치','date-overlap':'여행 기간과 행사 기간 일치',
+  'Daegu':'대구','Incheon':'인천','Gwangju':'광주','Daejeon':'대전','Ulsan':'울산','Sejong':'세종','Gyeonggi':'경기','Gangwon':'강원','Chungbuk':'충북','Chungnam':'충남','Jeonbuk':'전북','Jeonnam':'전남','Gyeongbuk':'경북','Gyeongnam':'경남','Jeju':'제주',
   'Address':'주소','Opening hours':'이용 시간','Admission':'이용 요금','Closed':'휴무일','Not provided':'정보 미제공',
   'Full source description':'원문 전체 보기','Cultural visitor guide':'외국인 관람 안내','General guidance, not a verified venue policy.':'일반적인 관람 안내이며 해당 장소의 확정 규정이 아닙니다.',
   'Skip to main content': '본문으로 이동', 'Home': '홈', 'Explore': '둘러보기',
