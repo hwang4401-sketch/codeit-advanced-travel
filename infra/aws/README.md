@@ -2,6 +2,8 @@
 
 2026-12-28. 현재 파일은 후보 백엔드의 배포 준비용이며 AWS 리소스 생성, 조회, 로그인, Pulumi stack 생성/preview/up, ECR 이미지 푸시, 비용 발생 작업을 수행하지 않았다.
 
+운영 규모 및 비용 최적화 검토는 [AWS 운영 범위 및 비용 최적화 제안](../../docs/AWS_COST_AND_SCOPE.md)을 참고한다. 아직 팀 승인 전이며 기존 구성을 변경하지 않는다.
+
 ## 목표 구조
 
 - 서울 리전(ap-northeast-2), API ECS Fargate 2개(서로 다른 AZ의 private subnet), 로드밸런서 및 CloudFront HTTPS.

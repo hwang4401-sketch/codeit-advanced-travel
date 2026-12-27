@@ -50,7 +50,7 @@ npm run dev -w @nori/frontend
 | 기술 설계 | [아키텍처](docs/ARCHITECTURE.md), [데이터 처리](docs/DATA.md), [프론트엔드 전환](docs/FRONTEND_MIGRATION_PLAN.md) |
 | 외부 데이터 | [TourAPI 인증키 준비](docs/API_KEY_SETUP.md) |
 | 고도화 | [관광정보·추천·일정](docs/TRAVEL_GUIDE.md), [AI 관광정보 가공 제안](docs/AI_ENRICHMENT_PLAN.md) |
-| 팀 검토 | [팀 계약 점검](docs/TEAM_COMPARISON.md), [공통 데이터 연동](docs/TEAM_DATA_INTEGRATION.md), [공통 백엔드](docs/TEAM_BACKEND.md), [AWS 준비](infra/aws/README.md), [결정 기록](docs/DECISIONS.md) |
+| 팀 검토 | [팀 계약 점검](docs/TEAM_COMPARISON.md), [공통 데이터 연동](docs/TEAM_DATA_INTEGRATION.md), [공통 백엔드](docs/TEAM_BACKEND.md), [AWS 준비](infra/aws/README.md), [AWS 운영 범위·비용 제안](docs/AWS_COST_AND_SCOPE.md), [결정 기록](docs/DECISIONS.md) |
 | 협업·검증 | [협업 절차](docs/CONTRIBUTING.md), [검증 기준](docs/TESTING.md) |
 
 기능별 브랜치와 PR을 통해 검토하고, 팀 공식 저장소 반영은 팀 합의 후 별도로 진행합니다.
