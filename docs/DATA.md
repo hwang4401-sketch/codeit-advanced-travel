@@ -30,3 +30,19 @@ node scripts/review-tour.js approve <id> <reviewToken>
 ```
 
 show 명령으로 원문 및 초안을 확인하고 현재 원문 버전을 사용합니다. approve는 사람이 번역의 정확성을 확인한 뒤 실행합니다. 테스트에서는 임시 DB만 사용했습니다. 실데이터 공개, 자동 번역 및 정보 가공은 [AI 고도화 제안](AI_ENRICHMENT_PLAN.md)과 팀 검토를 거쳐 진행합니다.
+
+## 관광 위치 정보 — 2026-12-28
+- 목록 응답의 mapx(경도)·mapy(위도)를 입력 후보로 처리한다. 실응답의 실제 형식 및 일치 여부는 아직 미검증이며, 숫자·범위·누락을 검증한다.
+- 기존 tour_source를 변경하지 않고 tour_location 테이블을 추가한다. 위치 원본 revision 및 별도 review token으로 승인 상태를 관리한다.
+- 제목 검수와 위치 검수는 독립적이다. 어느 한쪽만 승인되었으면 검수된 좌표가 추천에 포함되지 않는다.
+- 원본 버전·좌표 변경 시 재검수, 누락 시 위치 제거, 오래된 수집 응답은 무시한다. 동일 데이터 재수집은 기존 승인을 유지한다.
+- 승인된 좌표를 활용하는 기능은 직선 거리 기반 순서 제안이며 실제 교통 경로·ETA가 아니다. 가상 좌표와 실측 후보 좌표를 혼합하지 않는다.
+
+```bash
+node scripts/review-tour.js location <id>
+node scripts/review-tour.js approve-location <id> <reviewToken>
+# 기존 로컬 DB의 검수된 레코드만 조회하는 모드. 외부 호출 없음.
+node apps/api/server.js --reviewed
+```
+
+기본 실행은 계속 예시 데이터만 제공한다. --reviewed는 기존 .cache/nori.db가 없으면 시작하지 않으며 운영 공개나 배포가 아니다. 승인 전 실제 수집·외부 호출은 금지한다.
