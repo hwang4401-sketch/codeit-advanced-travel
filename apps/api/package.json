@@ -1,1 +1,9 @@
-{"name":"@nori/api","private":true,"type":"module"}
+{
+  "name": "@nori/api",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "dependencies": {
+    "@nori/shared": "0.0.0"
+  }
+}

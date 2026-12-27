@@ -12,9 +12,15 @@
   "scripts": {
     "test": "node --test",
     "dev:api": "node apps/api/server.js",
-    "dev:web": "node apps/web/server.js"
+    "dev:web": "node apps/web/server.js",
+    "build": "turbo run build --cache=local:rw",
+    "typecheck": "turbo run typecheck --cache=local:rw",
+    "check": "pnpm test && pnpm build && pnpm typecheck",
+    "verify:runtime": "node apps/team-api/scripts/verify-runtime-config.js"
   },
   "devDependencies": {
-    "graphql": "^16.14.2"
-  }
+    "graphql": "^16.14.2",
+    "turbo": "2.11.17"
+  },
+  "packageManager": "pnpm@12.23.0"
 }
