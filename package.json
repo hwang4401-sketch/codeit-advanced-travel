@@ -16,7 +16,8 @@
     "build": "turbo run build --cache=local:rw",
     "typecheck": "turbo run typecheck --cache=local:rw",
     "check": "pnpm test && pnpm build && pnpm typecheck",
-    "verify:runtime": "node apps/team-api/scripts/verify-runtime-config.js"
+    "verify:runtime": "node apps/team-api/scripts/verify-runtime-config.js",
+    "verify:integration": "NORI_VERIFY_FRONTEND=yes NORI_PACKAGE_MANAGER=pnpm bash apps/team-api/scripts/verify-disposable.sh"
   },
   "devDependencies": {
     "graphql": "^16.14.2",

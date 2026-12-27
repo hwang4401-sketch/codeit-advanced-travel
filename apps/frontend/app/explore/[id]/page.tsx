@@ -31,7 +31,7 @@ export default async function DetailPage({ params }: { params: Promise<{ id: str
   }
   if (missing) notFound();
   if (unavailable || !item) return <section className={catalogNotice} role="status">
-    <h1>{t(team?'Team preview unavailable':'Local catalog unavailable')}</h1>{team?<p>{t('Check the local GraphQL server and filters. Sample data will not be substituted.')}</p>:<p>{t("Start the API with")} <code>npm run dev:api</code> {t("and refresh.")}</p>}
+    <h1>{t(team?'Team preview unavailable':'Local catalog unavailable')}</h1>{team?<p>{t('Check the local GraphQL server and filters. Sample data will not be substituted.')}</p>:<p>{t("Start the API with")} <code>pnpm dev:api</code> {t("and refresh.")}</p>}
     <a href="/explore">{t('Back to explore')}</a>
   </section>;
   return <article aria-labelledby="detail-title">

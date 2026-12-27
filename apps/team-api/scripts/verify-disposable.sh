@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-for tool in initdb pg_ctl psql createdb node npm; do command -v "$tool" >/dev/null; done
+manager="${NORI_PACKAGE_MANAGER:-npm}"
+case "$manager" in npm|pnpm) ;; *) echo "Unsupported package manager" >&2; exit 2;; esac
+for tool in initdb pg_ctl psql createdb node "$manager"; do command -v "$tool" >/dev/null; done
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/nori-preview.XXXXXX")"
 port="$(node --input-type=module -e "import net from 'node:net';const s=net.createServer().listen(0,'127.0.0.1',()=>{console.log(s.address().port);s.close()})")"
 cleanup() {
@@ -14,7 +16,7 @@ pg_ctl -D "$tmp/data" -l "$tmp/postgres.log" -o "-h 127.0.0.1 -p $port -k $tmp" 
 createdb -h 127.0.0.1 -p "$port" -U nori_preview nori_team_preview
 export DATABASE_URL="postgresql://nori_preview@127.0.0.1:$port/nori_team_preview"
 export NORI_DISPOSABLE_DB=yes
-npm run db:init:local
+"$manager" run db:init:local
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
 INSERT INTO "Content" ("id","category","sourceContentTypeId","titleKo","titleEn","areaCode","startDate","endDate","isPrivate","overviewEn","latitude","longitude")
 VALUES
@@ -27,7 +29,7 @@ VALUES
 INSERT INTO "ContentImage" ("id","contentId","imageUrl","publicNuriType","sortOrder")
 VALUES ('preview-image','preview-ongoing','https://example.test/image.jpg','Type3',0);
 SQL
-npm run verify:local
+"$manager" run verify:local
 if [ "${NORI_VERIFY_FRONTEND:-}" = yes ] || [ "${NORI_SERVE_FRONTEND:-}" = yes ]; then
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
 INSERT INTO "Content" ("id","category","sourceContentTypeId","titleKo","titleEn","areaCode","startDate","endDate","isPrivate")

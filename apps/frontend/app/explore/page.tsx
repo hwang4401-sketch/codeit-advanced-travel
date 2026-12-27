@@ -54,7 +54,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       <button className={searchButton} type="submit">{t('Search')}</button>
       {(q || region || from || to || cursor) && <a href={`/explore?type=${type}`}>{t('Clear filters')}</a>}
     </form>
-    {!result ? <div role="status" className={catalogNotice}><h2>{t(team?'Team preview unavailable':'Local catalog is not connected')}</h2>{team?<p>{t('Check the local GraphQL server and filters. Sample data will not be substituted.')}</p>:<p>{t("Start the local API with")} <code>npm run dev:api</code>, {t("then refresh this page. No live data has been fetched.")}</p>}</div> :
+    {!result ? <div role="status" className={catalogNotice}><h2>{t(team?'Team preview unavailable':'Local catalog is not connected')}</h2>{team?<p>{t('Check the local GraphQL server and filters. Sample data will not be substituted.')}</p>:<p>{t("Start the local API with")} <code>pnpm dev:api</code>, {t("then refresh this page. No live data has been fetched.")}</p>}</div> :
       <><p role="status">{team?result.items.length:result.total}{locale === 'en' ? ' ' : ''}{t(team?'records on this page':result.mode==='reviewed-source'?(locale==='en'&&result.total===1?'record':'records'):(locale === 'en' && result.total === 1 ? 'sample result' : 'sample results'))}</p>
       <div className={catalogGrid}>{result.items.map(item => <article key={item.id}>
         <a className={cardLink} href={`/explore/${encodeURIComponent(item.id)}`}><div className={item.type === 'event' ? cardMedia : placeMedia} aria-label="Illustration placeholder, not a real photograph">{t(item.type === 'event' ? 'DISCOVER AN EVENT' : 'DISCOVER A PLACE')}</div></a>
