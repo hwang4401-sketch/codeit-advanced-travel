@@ -1,0 +1,48 @@
+// use prisma-8
+// Local candidate: read-only subset, not a migration for the official DB.
+enum ContentCategory {
+  Event
+  Place
+}
+enum PublicNuriType {
+  Type1
+  Type2
+  Type3
+  Type4
+  Unknown
+}
+model Content {
+  id String @id
+  category ContentCategory
+  sourceContentTypeId Int
+  titleKo String
+  titleEn String?
+  areaCode String
+  representativeImageUrl String?
+  isPrivate Boolean @default(false)
+  startDate DateTime?
+  endDate DateTime?
+  overviewKo String?
+  overviewEn String?
+  usageHoursKo String?
+  usageHoursEn String?
+  feeKo String?
+  feeEn String?
+  closedDaysKo String?
+  closedDaysEn String?
+  homepageUrl String?
+  address String?
+  latitude Float?
+  longitude Float?
+  viewCount Int @default(0)
+  images ContentImage[]
+}
+model ContentImage {
+  id String @id
+  contentId String
+  content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  imageUrl String
+  thumbnailUrl String?
+  publicNuriType PublicNuriType
+  sortOrder Int
+}

@@ -1,0 +1,93 @@
+import { Injectable, OnModuleDestroy } from '@nestjs/common';
+import { GraphQLError } from 'graphql';
+import { createHash } from 'node:crypto';
+import postgres from '@prisma/orm-postgres/runtime';
+import { contractFromJson } from '@prisma/orm-postgres/static';
+import { and, or, not } from '@prisma/orm-postgres/orm-client';
+import type { Contract } from './prisma/contract.js';
+import contractJson from './prisma/contract.json' with { type: 'json' };
+
+const regionNames: Record<string, string> = {
+  '1':'Seoul','2':'Incheon','3':'Daejeon','4':'Daegu','5':'Gwangju','6':'Busan','7':'Ulsan','8':'Sejong',
+  '31':'Gyeonggi','32':'Gangwon','33':'Chungbuk','34':'Chungnam','35':'Gyeongbuk','36':'Gyeongnam','37':'Jeonbuk','38':'Jeonnam','39':'Jeju',
+};
+const todayKst = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+const iso = (d: Date | null) => d?.toISOString().slice(0,10) ?? null;
+const asDate = (s: string) => new Date(s+'T00:00:00.000Z');
+const invalid = () => new GraphQLError('Invalid catalog query', { extensions: { code:'BAD_USER_INPUT' } });
+function checkDate(s: string | undefined) {
+  if (s == null) return undefined;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || !Number.isFinite(asDate(s).getTime()) || iso(asDate(s)) !== s) throw invalid();
+  return s;
+}
+interface EventArgs { search?: string; areaCode?: string; periodFrom?: string; periodTo?: string; limit?: number; cursor?: string }
+function pagination(args: EventArgs, today: string) {
+  const search = args.search?.trim() ?? '';
+  const area = args.areaCode?.trim() ?? '';
+  const from = checkDate(args.periodFrom ?? undefined), to = checkDate(args.periodTo ?? undefined);
+  const limit = args.limit ?? 20;
+  if (search.length > 100 || (area && !Object.hasOwn(regionNames,area)) || (from && to && from > to) || !Number.isInteger(limit) || limit < 1 || limit > 50) throw invalid();
+  const token = createHash('sha256').update(JSON.stringify([search,area,from,to,today,limit])).digest('base64url').slice(0,16);
+  let offset = 0;
+  if (args.cursor != null) {
+    const m = /^([0-9]{1,5})\.([A-Za-z0-9_-]{16})$/.exec(args.cursor);
+    if (!m || m[2] !== token || Number(m[1]) < 1 || Number(m[1]) > 10000) throw invalid();
+    offset = Number(m[1]);
+  }
+  return { search,area,from,to,limit,offset,token };
+}
+export function createDb() {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error('DATABASE_URL is required');
+  const parsed = new URL(url);
+  if (!['postgres:','postgresql:'].includes(parsed.protocol)) throw new Error('PostgreSQL URL required');
+  // Candidate server intentionally only permits disposable local database.
+  if (!['localhost','127.0.0.1','[::1]'].includes(parsed.hostname) || parsed.pathname !== '/nori_team_preview') {
+    throw new Error('Only the local nori_team_preview database is permitted');
+  }
+  return postgres({ contract: contractFromJson<Contract>(contractJson), url });
+}
+@Injectable()
+export class CatalogRepository implements OnModuleDestroy {
+  private readonly db = createDb();
+  async onModuleDestroy() { await this.db.close(); }
+  async ready() { await this.db.orm.public.Content.select('id').limit(1).all(); }
+  async detail(id: string) {
+    if (!/^[A-Za-z0-9_-]{1,80}$/.test(id)) throw invalid();
+    const row = await this.db.orm.public.Content.where({id,isPrivate:false}).first();
+    if (!row || !row.titleKo.trim() || !row.titleEn?.trim()) return null;
+    const start = iso(row.startDate), end = iso(row.endDate);
+    if (row.category === 'Event' && (!start || (end && end < start))) return null;
+    const images = await this.db.orm.public.ContentImage.where({contentId:id})
+      .orderBy([image => image.sortOrder.asc(), image => image.id.asc()]).limit(10).all();
+    return {
+      ...row, regionEn: regionNames[row.areaCode] ?? null,
+      startDate: start, endDate: end, images,
+    };
+  }
+  async events(args: EventArgs) {
+    const today = todayKst(), todayDate = asDate(today);
+    const p = pagination(args,today);
+    const rows = await this.db.orm.public.Content.where(c => {
+      const clauses = [
+        c.category.eq('Event'), c.isPrivate.eq(false), c.titleEn.isNotNull(), not(c.titleEn.eq('')), not(c.titleKo.eq('')),
+        c.startDate.isNotNull(),
+        or(c.endDate.gte(todayDate),and(c.endDate.isNull(),c.startDate.gte(todayDate))),
+      ];
+      if (p.search) {
+        const pattern = '%'+p.search.replace(/[\\%_]/g,'\\$&')+'%';
+        clauses.push(or(c.titleEn.ilike(pattern),c.titleKo.ilike(pattern)));
+      }
+      if (p.area) clauses.push(c.areaCode.eq(p.area));
+      if (p.from) clauses.push(or(c.endDate.gte(asDate(p.from)),and(c.endDate.isNull(),c.startDate.gte(asDate(p.from)))));
+      if (p.to) clauses.push(c.startDate.lte(asDate(p.to)));
+      return and(...clauses);
+    }).orderBy([c=>c.startDate.asc(),c=>c.id.asc()]).offset(p.offset).limit(p.limit+1).all();
+    const items = rows.slice(0,p.limit).map(row=>({
+      id:row.id,titleKo:row.titleKo,titleEn:row.titleEn,regionEn:regionNames[row.areaCode]??null,
+      representativeImageUrl:row.representativeImageUrl,startDate:iso(row.startDate),endDate:iso(row.endDate),
+      isOngoing:iso(row.startDate)!<=today,
+    }));
+    return {items,nextCursor:rows.length>p.limit && p.offset+p.limit<=10000 ? (p.offset+p.limit)+'.'+p.token:null};
+  }
+}

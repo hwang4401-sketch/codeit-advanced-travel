@@ -1,0 +1,46 @@
+import 'reflect-metadata';
+import assert from 'node:assert/strict';
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from '../dist/app.module.js';
+import { createTeamDetailReader } from '../../api/team-detail.js';
+const app = await NestFactory.create(AppModule,{logger:false,abortOnError:false});
+try {
+  await app.listen(0,'127.0.0.1');
+  const base = await app.getUrl();
+  const endpoint=base+'/api/graphql';
+  const gql = async(query,variables={}) => {
+    const response=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query,variables})});
+    assert.equal(response.status,200);
+    return response.json();
+  };
+  const health=await fetch(base+'/health');
+  assert.equal(health.status,200);
+  assert.deepEqual(await health.json(),{status:'ok'});
+  const query='query Events($limit:Int,$cursor:String,$search:String,$areaCode:String,$from:String,$to:String){events(limit:$limit,cursor:$cursor,search:$search,areaCode:$areaCode,periodFrom:$from,periodTo:$to){items{id titleEn isOngoing} nextCursor}}';
+  const first=await gql(query,{limit:1});
+  assert.equal(first.errors,undefined,JSON.stringify(first.errors));
+  assert.deepEqual(first.data.events.items.map(x=>x.id),['preview-ongoing']);
+  assert.equal(first.data.events.items[0].isOngoing,true);
+  assert.ok(first.data.events.nextCursor);
+  const second=await gql(query,{limit:1,cursor:first.data.events.nextCursor});
+  assert.deepEqual(second.data.events.items.map(x=>x.id),['preview-upcoming']);
+  assert.equal(second.data.events.items[0].isOngoing,false);
+  const third=await gql(query,{limit:50});
+  assert.deepEqual(third.data.events.items.map(x=>x.id),['preview-ongoing','preview-upcoming']);
+  assert.equal((await gql(query,{search:'예시 진행'})).data.events.items.length,1);
+  assert.equal((await gql(query,{areaCode:'6'})).data.events.items[0].id,'preview-upcoming');
+  assert.equal((await gql(query,{search:'%'})).data.events.items.length,0);
+  assert.ok((await gql(query,{limit:51})).errors?.length);
+  assert.ok((await gql(query,{limit:1,cursor:first.data.events.nextCursor,search:'changed'})).errors?.length);
+  assert.ok((await gql(query,{from:'2027-02-30'})).errors?.length);
+  const read=createTeamDetailReader({endpoint,profile:'string-id'});
+  const detail=await read('preview-ongoing','en');
+  assert.equal(detail.guide.summary,'Synthetic source description');
+  assert.equal(detail.images[0].publicNuriType,'Type3');
+  assert.equal(detail.guide.openingHours,null);
+  assert.equal(detail.coordinateSource,'team-catalog-unreviewed');
+  for (const id of ['preview-private','preview-pending','missing']) assert.equal(await read(id),null);
+  assert.equal((await read('preview-place','ko')).type,'place');
+  assert.equal((await read('preview-ended','en')).type,'event');
+  console.log('PASS: PostgreSQL → Prisma 8 → NestJS → GraphQL → existing detail guide; health, list, pagination, filters, detail, visibility and rights metadata');
+} finally { await app.close(); }
