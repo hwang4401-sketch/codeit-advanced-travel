@@ -29,6 +29,7 @@ codeit-advanced-travel/
 │   │   ├── next-env.d.ts
 │   │   ├── tsconfig.json
 │   │   └── package.json
+│   ├── team-api/                  # NestJS·GraphQL·Prisma 조회 후보
 │   └── web/                       # 초기 HTML/CSS 프로토타입
 │       ├── landing.js
 │       ├── server.js
@@ -75,8 +76,11 @@ codeit-advanced-travel/
 ├── AGENTS.md                     # 개발·AI 작업 규칙
 ├── DESIGN.md                     # 시각적 설계 방향
 ├── .gitignore
-├── package.json                   # npm Workspaces 및 공통 실행
-└── package-lock.json              # 의존성 버전 고정
+├── package.json                   # 공통 실행 및 pnpm 버전 고정
+├── pnpm-workspace.yaml            # 워크스페이스 범위 및 로컬 패키지 연결
+├── pnpm-lock.yaml                 # 기본 개발 의존성 잠금
+├── turbo.json                     # 빌드·타입 검사 실행 구조
+└── package-lock.json              # 기존 npm Dockerfile 후보 호환용
 ```
 
 `node_modules/`, `.next/`, `.cache/`, 인증키 파일 등 로컬 산출물은 트리와 공개 저장소에서 제외합니다. Next.js 개발 도구가 생성하는 로컬 안내 파일은 현재 관리 대상이 아닙니다.

@@ -28,4 +28,4 @@ flowchart LR
 
 ## 팀 공통 계약 검토
 
-npm Workspaces와 로컬 HTTP, SQLite는 현재 검증용 선택입니다. 팀 공통 NestJS, GraphQL, PostgreSQL/Prisma, pnpm, Turborepo, Docker, 클라우드 배포는 합의 후 별도 적용합니다. 공통 계약은 콘텐츠 ID·유형·날짜·언어·이미지, 목록·상세 응답, 인증 및 댓글 권한, 실패·중복 처리, 디자인 토큰, 환경변수 및 배포를 검토하고 [결정 기록](DECISIONS.md)과 테스트에 반영합니다.
+초기 npm Workspaces와 로컬 HTTP, SQLite는 회귀 검증용으로 유지합니다. NestJS, GraphQL, PostgreSQL/Prisma, pnpm·Turborepo는 개인 검토용 후보에 구현했습니다. 팀 최종 계약 및 Docker·클라우드 실제 운영은 별도 합의 후 검증합니다. 공통 계약은 콘텐츠 ID·유형·날짜·언어·이미지, 목록·상세 응답, 인증 및 댓글 권한, 실패·중복 처리, 디자인 토큰, 환경변수 및 배포를 검토하고 [결정 기록](DECISIONS.md)과 테스트에 반영합니다.

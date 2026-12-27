@@ -9,14 +9,12 @@
 - 여행지 `places` 및 문자열 ID는 로컬 후보 계약이다. 실제 팀 서버 계약으로 확정된 것이 아니다.
 
 ## 로컬 검증
-PostgreSQL CLI와 기존 npm 의존성이 설치된 환경에서 저장소 루트 기준:
+PostgreSQL CLI와 pnpm 의존성이 설치된 환경에서 저장소 루트 기준:
 
 ```bash
-npm run build -w @nori/team-api
-npm run build -w @nori/frontend
-npm run typecheck -w @nori/frontend
-npm test
-NORI_VERIFY_FRONTEND=yes bash apps/team-api/scripts/verify-disposable.sh
+pnpm check
+pnpm verify:runtime
+pnpm verify:integration
 ```
 
 임시 PostgreSQL 클러스터에 합성 예시 데이터를 넣고 NestJS와 Next.js production 서버를 루프백에 실행한다. 테스트가 종료되면 임시 서버와 DB를 정리한다. 기존 DB 및 AWS, TourAPI를 변경하거나 호출하지 않는다.
@@ -28,4 +26,4 @@ NORI_VERIFY_FRONTEND=yes bash apps/team-api/scripts/verify-disposable.sh
 - 실제 팀 운영 데이터, 브라우저 시각 검수, 운영 배포는 미검증이다.
 
 ## 다음 게이트
-5차 4단계: pnpm/Turborepo 및 CI 통합 후보 검토와 로컬 검증. 팀 최종 GraphQL 계약과 실제 공공 API 수집·번역 연동은 별도 합의 및 검증이 필요하다. AWS는 준비 상태를 유지한다.
+5차 4단계 후속 결과는 [모노레포 개발 환경](TEAM_MONOREPO.md)을 참고한다. 팀 최종 GraphQL 계약과 실제 공공 API 수집·번역 연동은 별도 합의 및 검증이 필요하다. AWS는 준비 상태를 유지한다.
