@@ -49,3 +49,41 @@ test('source revision changes revoke approval even with identical coordinates',(
   assert.throws(()=>repo.approveLocation('901',token));
  }finally{repo.close()}
 });
+import {recommendTravel,buildItinerary,orderTravelStops,parseTravelQuery} from '../packages/shared/travel-planner.js';
+import {createApi} from '../apps/api/server.js';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+
+test('reviewed geographic points calculate straight-line distance without mixed or missing coordinates',()=>{
+ const item=(id,lon)=>({id,source:'reviewed-source',coordinateSource:'reviewed-tourapi',coordinates:{latitude:37.5,longitude:lon}});
+ const first=item('a',127),far=item('b',127.04),near=item('c',127.01);
+ const result=orderTravelStops([first,far,near]);
+ assert.deepEqual(result.stops.map(x=>x.id),['a','c','b']);
+ assert.equal(result.method,'reviewed-straight-line');
+ assert.equal(result.distanceKm,3.5);
+ assert.equal(orderTravelStops([first,{...near,coordinateSource:null}]).method,'no-coordinates');
+ assert.equal(orderTravelStops([first,{id:'demo-1',source:'sample'}]).method,'no-coordinates');
+});
+test('reviewed API connects separately approved coordinate records to itinerary but never the demo mode',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'nori-location-')),path=join(dir,'data.db');
+ const repo=openCatalog(path);
+ try{
+  for(const [id,lon] of [['901','127.01'],['902','127.03']]){
+   const row=normalizeTourItem({...raw,contentid:id,mapx:lon});
+   repo.upsertSource([row]);
+   const d=repo.saveTranslation(id,{titleEn:'Synthetic Place '+id,expectedSourceRevision:repo.translationSource(id).sourceRevision});
+   repo.approveTranslation(id,d.reviewToken);
+   repo.approveLocation(id,repo.locationSource(id).location.reviewToken);
+  }
+ }finally{repo.close()}
+ const server=createApi({catalogPath:path,includeReviewedTour:true});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ try{
+  const result=await(await fetch('http://127.0.0.1:'+server.address().port+'/itinerary?region=Seoul&from=2026-12-28&to=2026-12-28')).json();
+  assert.equal(result.mode,'reviewed-source');
+  assert.equal(result.days[0].method,'reviewed-straight-line');
+  assert.equal(result.days[0].distanceKm,1.8);
+  assert.ok(result.items.every(x=>x.coordinateSource==='reviewed-tourapi'));
+ }finally{await new Promise(r=>server.close(r));rmSync(dir,{recursive:true,force:true})}
+});

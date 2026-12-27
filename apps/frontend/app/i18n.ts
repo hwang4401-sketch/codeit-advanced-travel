@@ -2,6 +2,13 @@ import { cookies } from 'next/headers';
 export type Locale = 'ko' | 'en';
 export async function getLocale(): Promise<Locale> { return (await cookies()).get('nori_locale')?.value === 'en' ? 'en' : 'ko'; }
 const translations: Record<string, string> = {
+  'Choose a region, interests and travel dates. No bookings are made.':'지역·관심사·여행 기간을 선택하세요. 실제 예약 기능은 제공하지 않습니다.',
+  'Reviewed source records, confirm latest information before visiting.':'검수한 원본 데이터입니다. 방문 전 최신 정보를 확인하세요.',
+  'Local illustrative samples only.':'로컬 예시 데이터만 사용합니다.',
+  'No matching records. Try another search.':'조건에 맞는 정보가 없습니다. 다른 조건으로 검색해 보세요.',
+  'Free time — no matching stops.':'자유 일정 — 조건에 맞는 장소가 없습니다.',
+  'Approximate straight-line distance':'예상 직선 거리','Not road distance or travel time. Confirm the actual route separately.':'도로 이동거리나 소요 시간이 아닙니다. 실제 경로는 별도로 확인하세요.',
+  'record':'개 결과','records':'개 결과',
   'Build my itinerary':'나만의 여행 일정 만들기','Your daily itinerary':'날짜별 여행 일정','Day':'일차',
   'Up to three stops per day. Events are scheduled only on matching dates. No reservations or real travel times are calculated.':'하루 최대 3곳을 배치하며 축제는 실제 입력한 여행 기간과 예시 행사 기간이 겹치는 날짜에만 넣습니다. 예약·실제 이동시간은 계산하지 않습니다.',
   'Free time — no matching sample stops.':'자유 일정 — 조건에 맞는 예시 장소가 없습니다.',

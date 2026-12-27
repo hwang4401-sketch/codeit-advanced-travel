@@ -2,7 +2,7 @@ import { getLocale, tr } from '../../i18n';
 import { notFound } from 'next/navigation';
 import { action, cardMedia, catalogCard, catalogMeta, catalogNotice, description, detailHero, placeMedia, title } from '../../styles.css';
 
-type Guide = {summary: string | null; category: string; culturalContext: string | null; address: string | null; openingHours: string | null; admission: string | null; closed: string | null};
+type Guide = {source?: string; summary: string | null; category: string; culturalContext: string | null; address: string | null; openingHours: string | null; admission: string | null; closed: string | null};
 type CatalogItem = { guide?: Guide; id: string; type: 'event' | 'place'; title: string; region: string; start?: string; end?: string; description?: string; image?: string | null };
 const apiBase = process.env.NORI_API_BASE_URL || 'http://127.0.0.1:4000';
 
@@ -31,7 +31,7 @@ export default async function DetailPage({ params }: { params: Promise<{ id: str
     <a href={`/explore?type=${item.type}`}>← {t(item.type === 'event' ? 'Back to events' : 'Back to places')}</a>
     <div className={detailHero}><div><p className={catalogMeta}>{t(item.type === 'event' ? 'FESTIVAL / EVENT' : 'DESTINATION')} · {t(item.region)}</p>
     <h1 id="detail-title" className={title}>{item.title}</h1>
-    <p className={description}>{t('Illustrative sample only. Dates and descriptions are not verified travel information.')}</p></div>
+    <p className={description}>{t(item.guide?.source==='reviewed-source'?'Reviewed source records, confirm latest information before visiting.':'Illustrative sample only. Dates and descriptions are not verified travel information.')}</p></div>
     <div className={item.type === 'event' ? cardMedia : placeMedia} aria-label="Illustration placeholder, not a real photograph">{t(item.type === 'event' ? 'DISCOVER AN EVENT' : 'DISCOVER A PLACE')}</div></div>
     <section className={catalogCard}>
       <h2>{t(item.type === 'event' ? 'About this event' : 'About this place')}</h2>
