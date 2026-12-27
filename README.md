@@ -36,8 +36,9 @@ npm run dev -w @nori/frontend
 - 구현: TourAPI 수집 준비, 원문 임시 저장, 중복 및 실패 방지, 영어 제목 초안·검수, 검수 완료 데이터의 선택적 로컬 조회.
 - 구현: 위치 후보 수집·독립 검수, 승인 좌표의 직선 거리 기반 일정 (모의 데이터).
 - 구현: 원문 기반 구조화, 한·영 관람 안내, 관심사·지역·기간 추천, 예시 일정·가상 동선.
+- 구현(5차 1단계): 공통 GraphQL 상세 계약 조회·가공 검증. 기본 화면과 실제 공통 서버 연결은 아직 변경하지 않음.
 - 미완료: 실제 API 인증 및 응답 검증, 자동 번역·AI 정보 가공, 실제 이미지·지도·인증·댓글, 팀 공통 DB와 배포.
-- 검증: 2026-12-28 기준 자동화 테스트 36개 통과, TypeScript 검사 및 Next.js production build 통과 (2026-12-28 갱신). 실제 기기 시각 검수 및 운영 검증은 별도입니다.
+- 검증: 2026-12-28 기준 자동화 테스트 47개 통과 및 TypeScript 검사 통과 (2026-12-28). Next.js production build는 기존 4차 단계에서 통과. 실제 기기 시각 검수 및 운영 검증은 별도입니다.
 
 ## 문서 안내
 
@@ -48,7 +49,7 @@ npm run dev -w @nori/frontend
 | 기술 설계 | [아키텍처](docs/ARCHITECTURE.md), [데이터 처리](docs/DATA.md), [프론트엔드 전환](docs/FRONTEND_MIGRATION_PLAN.md) |
 | 외부 데이터 | [TourAPI 인증키 준비](docs/API_KEY_SETUP.md) |
 | 고도화 | [관광정보·추천·일정](docs/TRAVEL_GUIDE.md), [AI 관광정보 가공 제안](docs/AI_ENRICHMENT_PLAN.md) |
-| 팀 검토 | [팀 계약 점검](docs/TEAM_COMPARISON.md), [결정 기록](docs/DECISIONS.md) |
+| 팀 검토 | [팀 계약 점검](docs/TEAM_COMPARISON.md), [공통 데이터 연동](docs/TEAM_DATA_INTEGRATION.md), [결정 기록](docs/DECISIONS.md) |
 | 협업·검증 | [협업 절차](docs/CONTRIBUTING.md), [검증 기준](docs/TESTING.md) |
 
 기능별 브랜치와 PR을 통해 검토하고, 팀 공식 저장소 반영은 팀 합의 후 별도로 진행합니다.
