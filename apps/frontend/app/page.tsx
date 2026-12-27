@@ -1,4 +1,5 @@
 import { getLocale, tr } from './i18n';
+import { isTeamPreview } from './catalog-preview';
 import { action, cardMedia, featureCard, featureGrid, hero, heroLayout, heroPanel, eyebrow, title, description, sectionHeading, sectionWrap, placeMedia, searchButton, searchInput, statsStrip } from './styles.css';
 
 const themes = [
@@ -8,6 +9,7 @@ const themes = [
 
 export default async function HomePage() {
   const locale = await getLocale();
+  const team=isTeamPreview();
   const t = (value: string) => tr(locale, value);
   return <>
     <section className={hero} aria-labelledby="hero-title">
@@ -23,7 +25,7 @@ export default async function HomePage() {
               <button className={searchButton} type="submit">{t('Explore')}</button>
             </div>
           </form>
-          <p className={description}>{t('Prototype preview · sample listings only · no reservations')}</p>
+          <p className={description}>{t(team?'Team GraphQL preview · unverified local test records':'Prototype preview · sample listings only · no reservations')}</p>
         </div>
         <div className={cardMedia} aria-label="Decorative illustrated destination placeholder">{t('THE JOURNEY IS THE DESTINATION')}</div>
       </div>
@@ -35,14 +37,14 @@ export default async function HomePage() {
         <div className={theme.media} aria-label="Illustrative placeholder, not a real travel photo">{t(theme.label)}</div>
         <p className={eyebrow}>{t(theme.label)}</p>
         <h3>{t(theme.heading)}</h3>
-        <p>{t(theme.text)}</p>
+        <p>{t(team?'Browse records from the local GraphQL catalog.':theme.text)}</p>
         <a className={action} href={theme.href}>{t('Discover more')}</a>
       </article>)}</div>
     </section>
     <section className={statsStrip} aria-label="About Nori">
       <div><strong>{t('Explore freely')}</strong><p>{t('No fixed itinerary required.')}</p></div>
       <div><strong>{t('Choose your pace')}</strong><p>{t('Festivals or places — it is up to you.')}</p></div>
-      <div><strong>{t('Prototype first')}</strong><p>{t('Local sample data, clearly labeled.')}</p></div>
+      <div><strong>{t('Prototype first')}</strong><p>{t(team?'Team GraphQL preview · unverified local test records':'Local sample data, clearly labeled.')}</p></div>
     </section>
   </>;
 }

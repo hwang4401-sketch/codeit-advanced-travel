@@ -2,6 +2,13 @@ import { cookies } from 'next/headers';
 export type Locale = 'ko' | 'en';
 export async function getLocale(): Promise<Locale> { return (await cookies()).get('nori_locale')?.value === 'en' ? 'en' : 'ko'; }
 const translations: Record<string, string> = {
+  'Team GraphQL preview · unverified local test records':'팀 GraphQL 미리보기 · 실제 여행 정보가 아닌 검증용 데이터',
+  'Browse records from the local GraphQL catalog.':'로컬 GraphQL 카탈로그의 정보를 탐색합니다.',
+  'Team preview unavailable':'팀 GraphQL 미리보기를 사용할 수 없습니다',
+  'Check the local GraphQL server and filters. Sample data will not be substituted.':'로컬 GraphQL 서버와 검색 조건을 확인하세요. 예시 데이터로 대체하지 않습니다.',
+  'records on this page':'개 (현재 페이지)', 'First page':'첫 페이지', 'Ongoing':'진행 중','Upcoming':'예정',
+  'Image rights metadata':'이미지 이용 조건 정보','Images are not loaded in this preview.':'이 미리보기에서는 이미지 파일을 불러오지 않습니다.',
+  'License unknown':'이용 유형 확인 필요','Itinerary is not connected to the team catalog yet. No sample results are mixed in.':'팀 카탈로그의 여행 일정 기능은 아직 연결되지 않았습니다. 기존 예시 결과를 혼합하지 않습니다.',
   'Choose a region, interests and travel dates. No bookings are made.':'지역·관심사·여행 기간을 선택하세요. 실제 예약 기능은 제공하지 않습니다.',
   'Reviewed source records, confirm latest information before visiting.':'검수한 원본 데이터입니다. 방문 전 최신 정보를 확인하세요.',
   'Local illustrative samples only.':'로컬 예시 데이터만 사용합니다.',

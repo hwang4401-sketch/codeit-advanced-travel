@@ -28,3 +28,15 @@ INSERT INTO "ContentImage" ("id","contentId","imageUrl","publicNuriType","sortOr
 VALUES ('preview-image','preview-ongoing','https://example.test/image.jpg','Type3',0);
 SQL
 npm run verify:local
+if [ "${NORI_VERIFY_FRONTEND:-}" = yes ] || [ "${NORI_SERVE_FRONTEND:-}" = yes ]; then
+  psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+INSERT INTO "Content" ("id","category","sourceContentTypeId","titleKo","titleEn","areaCode","startDate","endDate","isPrivate")
+SELECT 'page-'||lpad(i::text,2,'0'),'Event',15,'페이지 예시 '||i,'Pagination fixture '||i,'31',(now() AT TIME ZONE 'Asia/Seoul')::date+i,(now() AT TIME ZONE 'Asia/Seoul')::date+i+1,false
+FROM generate_series(1,13) AS i;
+SQL
+  if [ "${NORI_SERVE_FRONTEND:-}" = yes ]; then
+    node scripts/verify-frontend.js --serve
+  else
+    node scripts/verify-frontend.js
+  fi
+fi

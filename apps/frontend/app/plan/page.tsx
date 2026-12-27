@@ -1,4 +1,5 @@
 import { getLocale, tr } from '../i18n';
+import { isTeamPreview } from '../catalog-preview';
 import { catalogCard, catalogToolbar, catalogNotice, catalogGrid, searchField, searchInput, searchButton, cardLink, title, description, catalogMeta } from '../styles.css';
 
 type Query = Record<string, string | string[] | undefined>;
@@ -12,6 +13,7 @@ const interests = ['all','festival','exhibition','museum','event','place'];
 export default async function PlanPage({searchParams}:{searchParams:Promise<Query>}) {
   const locale=await getLocale();
   const t=(value:string)=>tr(locale,value);
+  if(isTeamPreview()) return <section><h1 className={title}>{t('Find your travel ideas')}</h1><p className={catalogNotice} role="status">{t('Itinerary is not connected to the team catalog yet. No sample results are mixed in.')}</p><a href="/explore">{t('Back to explore')}</a></section>;
   const p=await searchParams;
   const submitted=first(p.from)!==undefined || first(p.to)!==undefined;
   const region=first(p.region)||'Seoul', interest=first(p.interest)||'all';
