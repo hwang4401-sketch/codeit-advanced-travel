@@ -1,3 +1,4 @@
+import {parseTourPoint} from '../../packages/shared/geo.js';
 // Normalize Korean TourAPI records into a staging model; never label Korean titles as translated.
 const REGIONS = new Map(Object.entries({
   '서울특별시':'Seoul','부산광역시':'Busan','대구광역시':'Daegu','인천광역시':'Incheon',
@@ -38,5 +39,5 @@ export function normalizeTourItem(item, regionByCode = {}, typeHint = null) {
   if (!['place','event'].includes(type) || !/^\d+$/.test(sourceId) || !titleKo || !region || !updated || (type === 'event' && (!start || !end || end < start))) {
     throw new Error('Incomplete or unsupported TourAPI record');
   }
-  return {id:'tour-' + sourceId, sourceId, type, title:titleKo, titleKo, addressKo, region, updated, sourceModifiedAt, start, end, description:'', image:item.firstimage || null, translationStatus:'pending'};
+  return {id:'tour-' + sourceId, sourceId, type, title:titleKo, titleKo, addressKo, region, updated, sourceModifiedAt, start, end, description:'', image:item.firstimage || null, translationStatus:'pending',coordinates:parseTourPoint(item.mapx,item.mapy)};
 }

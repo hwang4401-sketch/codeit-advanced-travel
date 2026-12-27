@@ -30,3 +30,14 @@ CREATE TABLE IF NOT EXISTS tour_translation (
  review_status TEXT NOT NULL DEFAULT 'draft' CHECK(review_status IN ('draft','approved')),
  reviewed_at TEXT
 );
+
+-- Coordinates require separate explicit review and are tied to the current source revision.
+CREATE TABLE IF NOT EXISTS tour_location (
+ source_id TEXT PRIMARY KEY REFERENCES tour_source(source_id),
+ source_revision TEXT NOT NULL,
+ latitude REAL NOT NULL CHECK(latitude BETWEEN 32 AND 39),
+ longitude REAL NOT NULL CHECK(longitude BETWEEN 124 AND 132),
+ review_token TEXT NOT NULL,
+ review_status TEXT NOT NULL DEFAULT 'pending' CHECK(review_status IN ('pending','approved')),
+ reviewed_at TEXT
+);

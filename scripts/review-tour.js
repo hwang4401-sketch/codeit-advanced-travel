@@ -3,13 +3,13 @@ import {existsSync} from 'node:fs';
 import {openCatalog} from '../apps/api/repository.js';
 
 const [command,id,revisionOrToken,titleEn,...extra]=process.argv.slice(2);
-const usage='Usage: node scripts/review-tour.js list | show <id> | draft <id> <sourceRevision> "<English title>" | approve <id> <reviewToken>';
+const usage='Usage: node scripts/review-tour.js list | show <id> | draft <id> <sourceRevision> "<English title>" | approve <id> <reviewToken> | location <id> | approve-location <id> <reviewToken>';
 if (!command || command==='--help') {console.log(usage);process.exit(0)}
 const valid = extra.length===0 && (
  (command==='list' && !id) ||
- (command==='show' && id && !revisionOrToken) ||
+ (['show','location'].includes(command) && id && !revisionOrToken) ||
  (command==='draft' && id && revisionOrToken && titleEn) ||
- (command==='approve' && id && revisionOrToken && !titleEn)
+ (['approve','approve-location'].includes(command) && id && revisionOrToken && !titleEn)
 );
 if (!valid) {console.error(usage);process.exit(1)}
 const path='.cache/nori.db';
@@ -19,6 +19,8 @@ try {
  const result=command==='list'?db.sourceAll():
   command==='show'?db.translationSource(id):
   command==='draft'?db.saveTranslation(id,{titleEn,expectedSourceRevision:revisionOrToken}):
+  command==='location'?db.locationSource(id):
+  command==='approve-location'?db.approveLocation(id,revisionOrToken):
   db.approveTranslation(id,revisionOrToken);
  console.log(JSON.stringify(result,null,2));
 } catch(error) {console.error(error.message);process.exitCode=1}
