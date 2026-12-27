@@ -2,6 +2,12 @@ import { cookies } from 'next/headers';
 export type Locale = 'ko' | 'en';
 export async function getLocale(): Promise<Locale> { return (await cookies()).get('nori_locale')?.value === 'en' ? 'en' : 'ko'; }
 const translations: Record<string, string> = {
+  'Build my itinerary':'나만의 여행 일정 만들기','Your daily itinerary':'날짜별 여행 일정','Day':'일차',
+  'Up to three stops per day. Events are scheduled only on matching dates. No reservations or real travel times are calculated.':'하루 최대 3곳을 배치하며 축제는 실제 입력한 여행 기간과 예시 행사 기간이 겹치는 날짜에만 넣습니다. 예약·실제 이동시간은 계산하지 않습니다.',
+  'Free time — no matching sample stops.':'자유 일정 — 조건에 맞는 예시 장소가 없습니다.',
+  'Illustrative route order':'예시 동선 순서','Synthetic grid distance':'가상 좌표 거리','demo units':'예시 단위','This is not a real map distance or ETA.':'실제 지도 거리나 이동시간이 아닙니다.',
+  'Route distance unavailable: verified coordinates are missing.':'검증된 좌표가 없어 동선 거리를 계산할 수 없습니다.',
+  'Some recommendations could not be scheduled:':'일정에 넣지 못한 추천 장소:',
   'Plan a trip':'여행 계획','Find your travel ideas':'나에게 맞는 여행 찾기','Choose a region, interests and travel dates. Suggestions use local sample data, not verified bookings.':'지역·관심사·여행 기간을 선택하세요. 추천은 실제 예약 정보가 아닌 로컬 예시 데이터입니다.',
   'Interest':'관심사','From':'시작일','To':'종료일','Find recommendations':'여행지 추천 받기','Recommended experiences':'맞춤 추천',
   'Choose a valid date range of 1–7 days.':'1~7일 이내의 올바른 여행 기간을 선택하세요.',
