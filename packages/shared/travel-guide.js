@@ -38,6 +38,6 @@ export function buildGuide(item, locale='en') {
     openingHours: text(item.openingHours),
     admission: text(item.admission),
     closed: text(item.closed),
-    source: item.id?.startsWith('demo-') ? 'sample' : 'reviewed-source',
+    source: item.mode === 'team-catalog' ? 'team-catalog' : item.id?.startsWith('demo-') ? 'sample' : 'reviewed-source',
   };
 }
