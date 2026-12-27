@@ -26,3 +26,11 @@ test('catalog detail exposes localized source guide',async()=>{
     assert.equal(item.guide.admission,null);
   } finally {await new Promise(r=>app.close(r));}
 });
+test('bilingual visitor guidance is general and never fabricates venue-specific rules',()=>{
+  const museum={id:'demo-3',type:'place'};
+  assert.equal(buildGuide(museum).category,'museum');
+  assert.match(buildGuide(museum,'ko').culturalContext,/박물관/);
+  assert.match(buildGuide(museum,'en').culturalContext,/museum/);
+  assert.equal(buildGuide(museum).cultureContextKind,'general-visitor-guidance');
+  assert.equal(buildGuide({id:'tour-123',type:'event'}).culturalContext,null);
+});

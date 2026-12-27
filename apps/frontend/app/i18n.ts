@@ -2,6 +2,8 @@ import { cookies } from 'next/headers';
 export type Locale = 'ko' | 'en';
 export async function getLocale(): Promise<Locale> { return (await cookies()).get('nori_locale')?.value === 'en' ? 'en' : 'ko'; }
 const translations: Record<string, string> = {
+  'Address':'주소','Opening hours':'이용 시간','Admission':'이용 요금','Closed':'휴무일','Not provided':'정보 미제공',
+  'Full source description':'원문 전체 보기','Cultural visitor guide':'외국인 관람 안내','General guidance, not a verified venue policy.':'일반적인 관람 안내이며 해당 장소의 확정 규정이 아닙니다.',
   'Skip to main content': '본문으로 이동', 'Home': '홈', 'Explore': '둘러보기',
   'YOUR JOURNEY, YOUR WAY · KOREA': '나만의 방식으로 떠나는 한국 여행',
   'NORI · EXPLORE KOREA': '노리 · 한국 여행 탐색',
