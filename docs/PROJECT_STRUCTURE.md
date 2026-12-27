@@ -21,6 +21,7 @@ codeit-advanced-travel/
 │   │   │   ├── i18n.ts            # 한·영 화면 문구
 │   │   │   ├── styles.css.ts      # Vanilla Extract 스타일
 │   │   │   ├── language/route.ts  # 언어 전환
+│   │   │   ├── plan/page.tsx      # 여행 추천 및 일정
 │   │   │   └── explore/
 │   │   │       ├── page.tsx       # 목록·검색·지역 필터
 │   │   │       └── [id]/page.tsx  # 상세 페이지
@@ -36,6 +37,8 @@ codeit-advanced-travel/
 ├── packages/
 │   ├── shared/
 │   │   ├── catalog.js             # 예시 데이터·검색·날짜·언어
+│   │   ├── travel-guide.js        # 원문 구조화와 문화 안내
+│   │   ├── travel-planner.js      # 추천·일정·가상 동선
 │   │   ├── status.js              # 상태 계약
 │   │   └── package.json
 │   └── ui/README.md                # 공용 UI 확장 후보
@@ -51,6 +54,8 @@ codeit-advanced-travel/
 │   ├── repository.test.js        # 저장소·어댑터 검증
 │   ├── smoke.test.js             # HTTP·검색·언어 통합 검증
 │   ├── tour-client.test.js        # 수집·저장 안정성 검증
+│   ├── travel-guide.test.js       # 가공 계약 검증
+│   ├── travel-planner.test.js     # 추천·일정 검증
 │   └── tour-translation.test.js   # 번역·검수 및 CLI 검증
 ├── docs/
 │   ├── PROJECT_STRUCTURE.md
@@ -60,6 +65,7 @@ codeit-advanced-travel/
 │   ├── DATA.md
 │   ├── API_KEY_SETUP.md
 │   ├── FRONTEND_MIGRATION_PLAN.md
+│   ├── TRAVEL_GUIDE.md
 │   ├── AI_ENRICHMENT_PLAN.md
 │   ├── TEAM_COMPARISON.md
 │   ├── CONTRIBUTING.md

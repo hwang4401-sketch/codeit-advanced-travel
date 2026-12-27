@@ -24,6 +24,7 @@ npm run dev -w @nori/frontend
 - 메인 화면: http://localhost:3100
 - 축제·여행지 탐색: http://localhost:3100/explore
 - 예시 상세: http://localhost:3100/explore/demo-1
+- 여행 추천·일정: http://localhost:3100/plan
 - API 상태: http://127.0.0.1:4000/health
 - 기존 프로토타입: 별도 터미널에서 `npm run dev:web` (3000번 포트)
 
@@ -33,8 +34,9 @@ npm run dev -w @nori/frontend
 
 - 구현: 메인 화면, 목록·검색·지역 필터·상세, 한·영 전환, 오류·빈 상태 처리.
 - 구현: TourAPI 수집 준비, 원문 임시 저장, 중복 및 실패 방지, 영어 제목 초안·검수, 검수 완료 데이터의 선택적 로컬 조회.
+- 구현: 원문 기반 구조화, 한·영 관람 안내, 관심사·지역·기간 추천, 예시 일정·가상 동선.
 - 미완료: 실제 API 인증 및 응답 검증, 자동 번역·AI 정보 가공, 실제 이미지·지도·인증·댓글, 팀 공통 DB와 배포.
-- 검증: 2026-12-21 기준 자동화 테스트 22개 통과, TypeScript 검사 통과. 실제 기기 시각 검수 및 운영 검증은 별도입니다.
+- 검증: 2026-12-21 기준 자동화 테스트 31개 통과, TypeScript 검사 및 Next.js production build 통과 (2026-12-28 갱신). 실제 기기 시각 검수 및 운영 검증은 별도입니다.
 
 ## 문서 안내
 
@@ -44,7 +46,7 @@ npm run dev -w @nori/frontend
 | 기획·디자인 | [MVP 범위](docs/MVP.md), [디자인 방향](DESIGN.md), [관광 목록·상세](docs/CATALOG.md) |
 | 기술 설계 | [아키텍처](docs/ARCHITECTURE.md), [데이터 처리](docs/DATA.md), [프론트엔드 전환](docs/FRONTEND_MIGRATION_PLAN.md) |
 | 외부 데이터 | [TourAPI 인증키 준비](docs/API_KEY_SETUP.md) |
-| 고도화 제안 | [AI 관광정보 가공](docs/AI_ENRICHMENT_PLAN.md) |
+| 고도화 | [관광정보·추천·일정](docs/TRAVEL_GUIDE.md), [AI 관광정보 가공 제안](docs/AI_ENRICHMENT_PLAN.md) |
 | 팀 검토 | [팀 계약 점검](docs/TEAM_COMPARISON.md), [결정 기록](docs/DECISIONS.md) |
 | 협업·검증 | [협업 절차](docs/CONTRIBUTING.md), [검증 기준](docs/TESTING.md) |
 
