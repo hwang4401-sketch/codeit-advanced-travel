@@ -11,6 +11,10 @@ class CatalogResolver {
   events(@Args() args: Parameters<CatalogRepository['events']>[0]) {
     return this.catalog.events(args);
   }
+  @Query('places')
+  places(@Args() args: Parameters<CatalogRepository['places']>[0]) {
+    return this.catalog.places(args);
+  }
   @Query('content')
   content(@Args('id') id: string) { return this.catalog.detail(id); }
 }

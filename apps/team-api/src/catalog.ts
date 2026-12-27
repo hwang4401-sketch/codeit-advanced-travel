@@ -22,13 +22,13 @@ function checkDate(s: string | undefined) {
   return s;
 }
 interface EventArgs { search?: string; areaCode?: string; periodFrom?: string; periodTo?: string; limit?: number; cursor?: string }
-function pagination(args: EventArgs, today: string) {
+function pagination(args: EventArgs, today: string, category: 'Event' | 'Place') {
   const search = args.search?.trim() ?? '';
   const area = args.areaCode?.trim() ?? '';
   const from = checkDate(args.periodFrom ?? undefined), to = checkDate(args.periodTo ?? undefined);
   const limit = args.limit ?? 20;
   if (search.length > 100 || (area && !Object.hasOwn(regionNames,area)) || (from && to && from > to) || !Number.isInteger(limit) || limit < 1 || limit > 50) throw invalid();
-  const token = createHash('sha256').update(JSON.stringify([search,area,from,to,today,limit])).digest('base64url').slice(0,16);
+  const token = createHash('sha256').update(JSON.stringify([category,search,area,from,to,today,limit])).digest('base64url').slice(0,16);
   let offset = 0;
   if (args.cursor != null) {
     const m = /^([0-9]{1,5})\.([A-Za-z0-9_-]{16})$/.exec(args.cursor);
@@ -60,15 +60,17 @@ export class CatalogRepository implements OnModuleDestroy {
       startDate: start, endDate: end, images,
     };
   }
-  async events(args: EventArgs) {
+  async events(args: EventArgs) { return this.list(args,'Event'); }
+  async places(args: Omit<EventArgs,'periodFrom'|'periodTo'>) { return this.list(args,'Place'); }
+  private async list(args: EventArgs, category: 'Event'|'Place') {
     const today = todayKst(), todayDate = asDate(today);
-    const p = pagination(args,today);
-    const rows = await this.db.orm.public.Content.where(c => {
+    const p = pagination(args,today,category);
+    const query = this.db.orm.public.Content.where(c => {
       const clauses = [
-        c.category.eq('Event'), c.isPrivate.eq(false), c.titleEn.isNotNull(), not(c.titleEn.eq('')), not(c.titleKo.eq('')),
-        c.startDate.isNotNull(),
-        or(c.endDate.gte(todayDate),and(c.endDate.isNull(),c.startDate.gte(todayDate))),
+        c.category.eq(category), c.isPrivate.eq(false), c.titleEn.isNotNull(), not(c.titleEn.eq('')), not(c.titleKo.eq('')),
       ];
+      if (category==='Event') clauses.push(c.startDate.isNotNull(),
+        or(c.endDate.gte(todayDate),and(c.endDate.isNull(),c.startDate.gte(todayDate))));
       if (p.search) {
         const pattern = '%'+p.search.replace(/[\\%_]/g,'\\$&')+'%';
         clauses.push(or(c.titleEn.ilike(pattern),c.titleKo.ilike(pattern)));
@@ -77,7 +79,9 @@ export class CatalogRepository implements OnModuleDestroy {
       if (p.from) clauses.push(or(c.endDate.gte(asDate(p.from)),and(c.endDate.isNull(),c.startDate.gte(asDate(p.from)))));
       if (p.to) clauses.push(c.startDate.lte(asDate(p.to)));
       return and(...clauses);
-    }).orderBy([c=>c.startDate.asc(),c=>c.id.asc()]).offset(p.offset).limit(p.limit+1).all();
+    });
+    const ordered = category==='Event' ? query.orderBy([c=>c.startDate.asc(),c=>c.id.asc()]) : query.orderBy(c=>c.id.asc());
+    const rows = await ordered.offset(p.offset).limit(p.limit+1).all();
     const items = rows.slice(0,p.limit).map(row=>({
       id:row.id,titleKo:row.titleKo,titleEn:row.titleEn,regionEn:regionNames[row.areaCode]??null,
       representativeImageUrl:row.representativeImageUrl,startDate:iso(row.startDate),endDate:iso(row.endDate),

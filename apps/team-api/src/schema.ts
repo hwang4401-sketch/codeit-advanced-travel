@@ -18,8 +18,13 @@ export const typeDefs = `
     representativeImageUrl: String startDate: String! endDate: String isOngoing: Boolean!
   }
   type EventList { items: [EventListItem!]! nextCursor: String }
+  type PlaceListItem {
+    id: String! titleKo: String! titleEn: String! regionEn: String representativeImageUrl: String
+  }
+  type PlaceList { items: [PlaceListItem!]! nextCursor: String }
   type Query {
     events(search: String, areaCode: String, periodFrom: String, periodTo: String, limit: Int, cursor: String): EventList!
+    places(search: String, areaCode: String, limit: Int, cursor: String): PlaceList!
     content(id: String!): ContentDetail
   }
 `;

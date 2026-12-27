@@ -33,6 +33,12 @@ try {
   assert.ok((await gql(query,{limit:51})).errors?.length);
   assert.ok((await gql(query,{limit:1,cursor:first.data.events.nextCursor,search:'changed'})).errors?.length);
   assert.ok((await gql(query,{from:'2027-02-30'})).errors?.length);
+  const placesQuery='query Places($cursor:String,$search:String){places(cursor:$cursor,search:$search){items{id titleEn} nextCursor}}';
+  const places=await gql(placesQuery);
+  assert.equal(places.errors,undefined,JSON.stringify(places.errors));
+  assert.deepEqual(places.data.places.items.map(x=>x.id),['preview-place']);
+  assert.equal((await gql(placesQuery,{search:'absent'})).data.places.items.length,0);
+  assert.ok((await gql(placesQuery,{cursor:first.data.events.nextCursor})).errors?.length);
   const read=createTeamDetailReader({endpoint,profile:'string-id'});
   const detail=await read('preview-ongoing','en');
   assert.equal(detail.guide.summary,'Synthetic source description');
