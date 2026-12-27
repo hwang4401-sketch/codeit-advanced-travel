@@ -1,6 +1,7 @@
 import { Injectable, OnModuleDestroy } from '@nestjs/common';
 import { GraphQLError } from 'graphql';
 import { createHash } from 'node:crypto';
+import { databaseConfig } from './runtime-config.js';
 import postgres from '@prisma/orm-postgres/runtime';
 import { contractFromJson } from '@prisma/orm-postgres/static';
 import { and, or, not } from '@prisma/orm-postgres/orm-client';
@@ -37,15 +38,9 @@ function pagination(args: EventArgs, today: string) {
   return { search,area,from,to,limit,offset,token };
 }
 export function createDb() {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error('DATABASE_URL is required');
-  const parsed = new URL(url);
-  if (!['postgres:','postgresql:'].includes(parsed.protocol)) throw new Error('PostgreSQL URL required');
-  // Candidate server intentionally only permits disposable local database.
-  if (!['localhost','127.0.0.1','[::1]'].includes(parsed.hostname) || parsed.pathname !== '/nori_team_preview') {
-    throw new Error('Only the local nori_team_preview database is permitted');
-  }
-  return postgres({ contract: contractFromJson<Contract>(contractJson), url });
+  const {url}=databaseConfig(process.env);
+  return postgres({ contract: contractFromJson<Contract>(contractJson), url,
+    poolOptions:{connectionTimeoutMillis:2500,idleTimeoutMillis:30000} });
 }
 @Injectable()
 export class CatalogRepository implements OnModuleDestroy {

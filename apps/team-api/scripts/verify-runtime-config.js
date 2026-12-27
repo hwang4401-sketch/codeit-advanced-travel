@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { databaseConfig, listenHost } from '../dist/runtime-config.js';
+const local={DATABASE_URL:'postgresql://preview@127.0.0.1:5432/nori_team_preview'};
+assert.equal(databaseConfig(local).url,local.DATABASE_URL);
+assert.equal(listenHost(local),'127.0.0.1');
+const remote={DATABASE_URL:'postgresql://read_only:placeholder@db.example.test/nori?sslmode=verify-full',NORI_RUNTIME_MODE:'team-deployment',NODE_EXTRA_CA_CERTS:'/fake/rds-ca.pem',NORI_LISTEN_HOST:'0.0.0.0'};
+assert.throws(()=>databaseConfig(remote,()=>true),/approval/);
+assert.throws(()=>listenHost(remote),/approval/);
+const approved={...remote,NORI_TEAM_CONTRACT_APPROVED:'yes'};
+assert.equal(databaseConfig(approved,()=>true).url,remote.DATABASE_URL);
+assert.equal(listenHost(approved),'0.0.0.0');
+assert.throws(()=>databaseConfig({...approved,DATABASE_URL:remote.DATABASE_URL.replace('verify-full','require')},()=>true),/verification/);
+assert.throws(()=>databaseConfig({...approved,DATABASE_URL:remote.DATABASE_URL+'&sslmode=disable'},()=>true),/verification/);
+assert.throws(()=>databaseConfig({...approved,DATABASE_URL:remote.DATABASE_URL+'&sslrootcert=/tmp/other'},()=>true),/verification/);
+assert.throws(()=>databaseConfig(approved,()=>false),/verification/);
+assert.throws(()=>databaseConfig({DATABASE_URL:remote.DATABASE_URL}),/local/);
+assert.throws(()=>databaseConfig({DATABASE_URL:'secret-invalid-url'}),e=>!e.message.includes('secret-invalid-url'));
+console.log('PASS: 11 offline runtime/approval/TLS guard assertions; no connection attempted');
