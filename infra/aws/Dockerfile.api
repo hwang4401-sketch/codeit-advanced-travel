@@ -1,0 +1,25 @@
+# Build with repository root as context. No deployment occurs during build.
+FROM node:24-bookworm-slim AS manifests
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY apps/api/package.json apps/api/package.json
+COPY apps/web/package.json apps/web/package.json
+COPY apps/frontend/package.json apps/frontend/package.json
+COPY apps/team-api/package.json apps/team-api/package.json
+COPY packages/shared/package.json packages/shared/package.json
+
+FROM manifests AS build
+RUN npm ci --workspace @nori/team-api --include-workspace-root=false --ignore-scripts --no-audit --no-fund
+COPY apps/team-api/src apps/team-api/src
+COPY apps/team-api/tsconfig.json apps/team-api/tsconfig.json
+COPY apps/team-api/scripts/copy-contract.js apps/team-api/scripts/copy-contract.js
+RUN npm run build -w @nori/team-api
+
+FROM manifests AS runtime
+RUN npm ci --workspace @nori/team-api --include-workspace-root=false --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
+COPY --from=build --chown=node:node /app/apps/team-api/dist /app/apps/team-api/dist
+COPY --chown=node:node infra/aws/certs/ /app/certs/
+ENV NODE_ENV=production PORT=4100
+USER node
+EXPOSE 4100
+CMD ["node","apps/team-api/dist/main.js"]

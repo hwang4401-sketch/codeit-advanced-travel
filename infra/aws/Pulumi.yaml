@@ -1,0 +1,6 @@
+name: nori-api-preparation
+runtime:
+  name: nodejs
+  options:
+    typescript: true
+description: API service preparation only; do not deploy before final contract approval.

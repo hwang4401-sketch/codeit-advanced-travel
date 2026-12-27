@@ -1,0 +1,4 @@
+config:
+  aws:region: ap-northeast-2
+  nori-api-preparation:enableProvisioning: "false"
+  nori-api-preparation:teamContractApproved: "false"
