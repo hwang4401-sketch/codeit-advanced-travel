@@ -13,5 +13,8 @@
     "test": "node --test",
     "dev:api": "node apps/api/server.js",
     "dev:web": "node apps/web/server.js"
+  },
+  "devDependencies": {
+    "graphql": "^16.14.2"
   }
 }
