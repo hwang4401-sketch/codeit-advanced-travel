@@ -30,6 +30,9 @@ codeit-advanced-travel/
 │   │   ├── tsconfig.json
 │   │   └── package.json
 │   ├── team-api/                  # NestJS·GraphQL·Prisma 조회 후보
+│   │   ├── src/tour-staging.ts   # 전용 원문 저장·검수 트랜잭션
+│   │   ├── src/prisma/           # 로컬 Content·TourSource 계약
+│   │   └── scripts/              # 수집 연결, 검수 및 임시 DB 통합 검증
 │   └── web/                       # 초기 HTML/CSS 프로토타입
 │       ├── landing.js
 │       ├── server.js

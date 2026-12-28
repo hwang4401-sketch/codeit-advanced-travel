@@ -36,12 +36,13 @@ pnpm --filter @nori/frontend dev
 - 구현: TourAPI 수집 준비, 원문 임시 저장, 중복 및 실패 방지, 영어 제목 초안·검수, 검수 완료 데이터의 선택적 로컬 조회.
 - 구현: 위치 후보 수집·독립 검수, 승인 좌표의 직선 거리 기반 일정 (모의 데이터).
 - 구현: 원문 기반 구조화, 한·영 관람 안내, 관심사·지역·기간 추천, 예시 일정·가상 동선.
+- 구현(5차 5단계): 모의 관광공사 목록 응답 → 원문 정제 → 공통 PostgreSQL 비공개 저장 → 영문 제목 검수 → 공개 GraphQL/Next.js 연동. 실제 외부 호출 제외.
 - 구현(5차 4단계): pnpm·Turborepo 개발 환경, 공통 패키지 의존 관계와 PR용 CI 후보. AWS Dockerfile과 기존 npm 호환 경로는 유지.
 - 구현(5차 3단계): 명시적 로컬 GraphQL 미리보기에서 행사·여행지 목록/상세 연결 및 실제 Next.js 서버 렌더링 통합 검증. 기존 REST 기본 모드 유지.
 - 구현(5차 2단계): 별도 NestJS·Prisma 8·PostgreSQL 조회 후보와 로컬 통합 검증, AWS 설정 준비. 기본 화면은 기존 API 유지.
 - 구현(5차 1단계): 공통 GraphQL 상세 계약 조회·가공 검증. 기본 화면과 실제 공통 서버 연결은 아직 변경하지 않음.
 - 미완료: 실제 API 인증 및 응답 검증, 자동 번역·AI 정보 가공, 실제 이미지·지도·인증·댓글, 팀 공통 DB와 배포.
-- 검증: 2026-12-28 기준 자동화 테스트 53개, TypeScript 검사, Next.js/NestJS 빌드와 임시 PostgreSQL 기반 통합 검증 통과. 실제 기기 시각 검수 및 운영 검증은 별도입니다.
+- 검증: 2026-12-28 기준 자동화 테스트 59개, TypeScript 검사, Next.js/NestJS 빌드와 임시 PostgreSQL 기반 통합 검증 통과. 실제 기기 시각 검수 및 운영 검증은 별도입니다.
 
 ## 문서 안내
 
@@ -52,7 +53,7 @@ pnpm --filter @nori/frontend dev
 | 기술 설계 | [아키텍처](docs/ARCHITECTURE.md), [데이터 처리](docs/DATA.md), [프론트엔드 전환](docs/FRONTEND_MIGRATION_PLAN.md) |
 | 외부 데이터 | [TourAPI 인증키 준비](docs/API_KEY_SETUP.md) |
 | 고도화 | [관광정보·추천·일정](docs/TRAVEL_GUIDE.md), [AI 관광정보 가공 제안](docs/AI_ENRICHMENT_PLAN.md) |
-| 팀 검토 | [팀 계약 점검](docs/TEAM_COMPARISON.md), [공통 데이터 연동](docs/TEAM_DATA_INTEGRATION.md), [공통 백엔드](docs/TEAM_BACKEND.md), [공통 조회 화면](docs/TEAM_FRONTEND.md), [모노레포 개발 환경](docs/TEAM_MONOREPO.md), [AWS 준비](infra/aws/README.md), [AWS 운영 범위·비용 제안](docs/AWS_COST_AND_SCOPE.md), [결정 기록](docs/DECISIONS.md) |
+| 팀 검토 | [팀 계약 점검](docs/TEAM_COMPARISON.md), [공통 데이터 연동](docs/TEAM_DATA_INTEGRATION.md), [공통 백엔드](docs/TEAM_BACKEND.md), [공통 조회 화면](docs/TEAM_FRONTEND.md), [모노레포 개발 환경](docs/TEAM_MONOREPO.md), [관광정보 수집·검수 저장](docs/TEAM_INGESTION.md), [AWS 준비](infra/aws/README.md), [AWS 운영 범위·비용 제안](docs/AWS_COST_AND_SCOPE.md), [결정 기록](docs/DECISIONS.md) |
 | 협업·검증 | [협업 절차](docs/CONTRIBUTING.md), [검증 기준](docs/TESTING.md) |
 
 전체 빌드·타입 검사: `pnpm check`. 임시 PostgreSQL 통합 검증: `pnpm verify:integration` (PostgreSQL CLI와 Bash 필요).
