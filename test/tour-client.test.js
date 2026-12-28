@@ -13,7 +13,7 @@ test('client defaults to no network, validates key and bounds calls',async()=>{
  let calls=0;
  await assert.rejects(createTourClient({serviceKey:'test'}).getPage('searchFestival2'),/live mode/);
  await assert.rejects(createTourClient({serviceKey:'',allowNetwork:true}).getPage('searchFestival2'),/TOUR_API_KEY/);
- const client=createTourClient({serviceKey:'mock-only',allowNetwork:true,maxCalls:1,fetchImpl:async url=>{calls++;assert.equal(url.searchParams.get('serviceKey'),'mock-only');return response([item])}});
+ const client=createTourClient({serviceKey:'mock-only',allowNetwork:true,maxCalls:1,fetchImpl:async (url,options)=>{calls++;assert.equal(options.redirect,'error');assert.equal(url.searchParams.get('serviceKey'),'mock-only');return response([item])}});
  assert.equal((await client.getPage('searchFestival2',{eventStartDate:'20261221'})).items.length,1);
  assert.equal(calls,1);
  await assert.rejects(client.getPage('searchFestival2'),/budget/);

@@ -1,7 +1,7 @@
 import {normalizeTourItem} from './tour-adapter.js';
 import {todayKst} from '../../packages/shared/catalog.js';
 // Three bounded collection queries; no automatic scheduler or translation calls.
-export async function collectPreview(client, {today = todayKst(), pageLimit = 1, rowsPerPage = 20, onBatch = null} = {}) {
+export async function collectPreview(client, {today = todayKst(), pageLimit = 1, rowsPerPage = 20, onBatch = null, includeEnded = false, normalizeItem = (item, task) => normalizeTourItem(item, {}, task.typeHint), chooseDuplicate = (prior, row) => row.sourceModifiedAt > prior.sourceModifiedAt ? row : prior} = {}) {
   if (!Number.isInteger(pageLimit) || pageLimit < 1 || pageLimit > 20 || !Number.isInteger(rowsPerPage) || rowsPerPage < 1 || rowsPerPage > 100) throw new Error('Invalid collection limits');
   const tasks = [
     {operation:'searchFestival2', params:{eventStartDate:today.replaceAll('-', '')}, typeHint:'event'},
@@ -16,13 +16,14 @@ export async function collectPreview(client, {today = todayKst(), pageLimit = 1,
       summary.calls++;
       for (const item of response.items) {
         summary.fetched++;
-        try {
-          const row = normalizeTourItem(item, {}, task.typeHint);
-          if (row.type === 'event' && row.end < today) { summary.skipped++; continue; }
-          const prior = unique.get(row.sourceId);
-          if (prior) summary.duplicates++;
-          if (!prior || row.sourceModifiedAt > prior.sourceModifiedAt) unique.set(row.sourceId,row);
-        } catch { summary.skipped++; }
+        let row;
+        try { row = normalizeItem(item, task); }
+        catch { summary.skipped++; continue; }
+        if (!includeEnded && row.type === 'event' && row.end < today) { summary.skipped++; continue; }
+        const prior = unique.get(row.sourceId);
+        if (prior) summary.duplicates++;
+        // A conflicting duplicate may abort the entire batch; never swallow it as an invalid item.
+        unique.set(row.sourceId, prior ? chooseDuplicate(prior,row) : row);
       }
       if (response.items.length === 0 || pageNo * rowsPerPage >= response.totalCount) break;
     }

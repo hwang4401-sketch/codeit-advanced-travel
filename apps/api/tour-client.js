@@ -21,7 +21,7 @@ export function createTourClient({serviceKey = process.env.TOUR_API_KEY, fetchIm
     url.searchParams.set('serviceKey', serviceKey);
     calls += 1;
     let response;
-    try { response = await fetchImpl(url, {signal: AbortSignal.timeout(timeoutMs)}); }
+    try { response = await fetchImpl(url, {redirect:'error',signal: AbortSignal.timeout(timeoutMs)}); }
     catch { throw new TourApiError(operation + ' network/timeout error', 'network'); }
     if (!response.ok) throw new TourApiError(operation + ' HTTP ' + response.status, response.status === 429 ? 'quota' : 'http');
     let data;
