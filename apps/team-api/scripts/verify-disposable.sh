@@ -31,6 +31,7 @@ VALUES ('preview-image','preview-ongoing','https://example.test/image.jpg','Type
 SQL
 "$manager" run verify:local
 node scripts/verify-ingestion.js
+node scripts/verify-catalog-edges.js
 if [ "${NORI_VERIFY_FRONTEND:-}" = yes ] || [ "${NORI_SERVE_FRONTEND:-}" = yes ]; then
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
 INSERT INTO "Content" ("id","category","sourceContentTypeId","titleKo","titleEn","areaCode","startDate","endDate","isPrivate")

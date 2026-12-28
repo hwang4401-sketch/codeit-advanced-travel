@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { databaseConfig } from './runtime-config.js';
 import postgres from '@prisma/orm-postgres/runtime';
 import { contractFromJson } from '@prisma/orm-postgres/static';
-import { and, or, not } from '@prisma/orm-postgres/orm-client';
+import { and, or } from '@prisma/orm-postgres/orm-client';
 import type { Contract } from './prisma/contract.js';
 import contractJson from './prisma/contract.json' with { type: 'json' };
 
@@ -15,6 +15,7 @@ const regionNames: Record<string, string> = {
 const todayKst = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
 const iso = (d: Date | null) => d?.toISOString().slice(0,10) ?? null;
 const asDate = (s: string) => new Date(s+'T00:00:00.000Z');
+const nextDay = (s: string) => new Date(asDate(s).getTime()+86400000);
 const invalid = () => new GraphQLError('Invalid catalog query', { extensions: { code:'BAD_USER_INPUT' } });
 function checkDate(s: string | undefined) {
   if (s == null) return undefined;
@@ -65,20 +66,25 @@ export class CatalogRepository implements OnModuleDestroy {
   private async list(args: EventArgs, category: 'Event'|'Place') {
     const today = todayKst(), todayDate = asDate(today);
     const p = pagination(args,today,category);
-    const query = this.db.orm.public.Content.where(c => {
+    const query = this.db.orm.public.Content.where((c,{fns}) => {
       const clauses = [
-        c.category.eq(category), c.isPrivate.eq(false), c.titleEn.isNotNull(), not(c.titleEn.eq('')), not(c.titleKo.eq('')),
+        c.category.eq(category), c.isPrivate.eq(false), c.titleEn.isNotNull(),
+        // Same identity and nonblank title rules as detail(), applied before pagination.
+        fns.raw`${c.id} ~ '^[A-Za-z0-9_-]{1,80}$'`.returns('pg/bool@1'),
+        fns.raw`btrim(coalesce(${c.titleEn}, ''), U&'\\0009\\000A\\000B\\000C\\000D\\0020\\00A0\\1680\\2000\\2001\\2002\\2003\\2004\\2005\\2006\\2007\\2008\\2009\\200A\\2028\\2029\\202F\\205F\\3000\\FEFF') <> ''`.returns('pg/bool@1'),
+        fns.raw`btrim(${c.titleKo}, U&'\\0009\\000A\\000B\\000C\\000D\\0020\\00A0\\1680\\2000\\2001\\2002\\2003\\2004\\2005\\2006\\2007\\2008\\2009\\200A\\2028\\2029\\202F\\205F\\3000\\FEFF') <> ''`.returns('pg/bool@1'),
       ];
       if (category==='Event') clauses.push(c.startDate.isNotNull(),
-        or(c.endDate.gte(todayDate),and(c.endDate.isNull(),c.startDate.gte(todayDate))));
+        or(c.endDate.gte(todayDate),and(c.endDate.isNull(),c.startDate.gte(todayDate))),
+        fns.raw`(${c.endDate} IS NULL OR (${c.endDate} AT TIME ZONE 'UTC')::date >= (${c.startDate} AT TIME ZONE 'UTC')::date)`.returns('pg/bool@1'));
       if (p.search) {
         const pattern = '%'+p.search.replace(/[\\%_]/g,'\\$&')+'%';
         clauses.push(or(c.titleEn.ilike(pattern),c.titleKo.ilike(pattern)));
       }
       if (p.area) clauses.push(c.areaCode.eq(p.area));
       if (p.from) clauses.push(or(c.endDate.gte(asDate(p.from)),and(c.endDate.isNull(),c.startDate.gte(asDate(p.from)))));
-      if (p.to) clauses.push(c.startDate.lte(asDate(p.to)));
-      return and(...clauses);
+      if (p.to) clauses.push(c.startDate.lt(nextDay(p.to)));
+      return fns.and(...clauses);
     });
     const ordered = category==='Event' ? query.orderBy([c=>c.startDate.asc(),c=>c.id.asc()]) : query.orderBy(c=>c.id.asc());
     const rows = await ordered.offset(p.offset).limit(p.limit+1).all();
