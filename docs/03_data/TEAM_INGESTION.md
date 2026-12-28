@@ -59,4 +59,4 @@ node apps/team-api/scripts/review-team-tour.js approve <sourceId> <reviewToken>
 - 실제 관광공사 HTTP 응답, 자동 번역, 상세·이미지 추가 수집, 운영 DB 및 AWS/CI 실행, 브라우저 시각 검수는 미검증. 공통 계약 및 Prisma 최종 버전은 팀 합의 필요.
 
 ## 다음 게이트
-5차 6단계 로컬 통합 검수 완료: [검증 결과](TEAM_INTEGRATION_QA.md). 다음은 6차 1단계 공통 계약 확정 후보 검토이며 [후속 계획](NEXT_ENHANCEMENT_ROADMAP.md)을 참고한다. 실제 API 호출·배포는 별도 승인 후 진행한다.
+5차 6단계 로컬 통합 검수 완료: [검증 결과](../07_testing/TEAM_INTEGRATION_QA.md). 다음은 6차 1단계 공통 계약 확정 후보 검토이며 [후속 계획](../05_enhancement/NEXT_ENHANCEMENT_ROADMAP.md)을 참고한다. 실제 API 호출·배포는 별도 승인 후 진행한다.

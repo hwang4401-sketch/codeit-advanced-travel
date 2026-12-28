@@ -24,12 +24,12 @@ PostgreSQL CLI가 필요하다. 임시 클러스터/임의 포트/예시 6건으
 
 ## 결과
 - 기존 47개 자동 테스트 통과, 신규 실제 PostgreSQL/NestJS/GraphQL 통합 시나리오 완료, 원격 DB 승인/TLS 가드 검증.
-- AWS는 [준비 문서](../infra/aws/README.md) 및 Pulumi·Dockerfile 설정만. 실제 AWS 작업 없음.
+- AWS는 [준비 문서](../../infra/aws/README.md) 및 Pulumi·Dockerfile 설정만. 실제 AWS 작업 없음.
 - 다음: 최종 공통 계약 확정, 프론트엔드 목록 및 상세 전환, 패키지 관리자/CI 통합. 팀 공식 저장소 반영, 배포는 별도 승인.
 
 ## 5차 3단계 후속
 여행지 목록 후보 및 Next.js 목록·상세 연결을 구현하고 실제 로컬 서버 통합을 검증했다. 최신 결과 및 미확정 범위는 [공통 조회 화면](TEAM_FRONTEND.md)을 참고한다.
 
-5차 4단계부터 개발 기본 명령은 pnpm으로 전환했다. 위 npm 방식은 초기 검증 기록 및 Dockerfile 후보 호환 경로이며 최신 실행은 [모노레포 개발 환경](TEAM_MONOREPO.md)을 참고한다.
+5차 4단계부터 개발 기본 명령은 pnpm으로 전환했다. 위 npm 방식은 초기 검증 기록 및 Dockerfile 후보 호환 경로이며 최신 실행은 [모노레포 개발 환경](../02_architecture/TEAM_MONOREPO.md)을 참고한다.
 
-5차 5단계는 로컬 전용 TourSource 저장 계약을 추가해 정제 및 번역 제목 검수를 공개 Content와 연결했다. 기존 운영 DB 변경 금지. [최신 수집·검수 결과](TEAM_INGESTION.md).
+5차 5단계는 로컬 전용 TourSource 저장 계약을 추가해 정제 및 번역 제목 검수를 공개 Content와 연결했다. 기존 운영 DB 변경 금지. [최신 수집·검수 결과](../03_data/TEAM_INGESTION.md).

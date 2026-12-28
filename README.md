@@ -47,15 +47,16 @@ pnpm --filter @nori/frontend dev
 
 ## 문서 안내
 
-| 목적 | 문서 |
-|---|---|
-| 처음 보는 개발자 | [폴더 구조 및 역할](docs/PROJECT_STRUCTURE.md), [작업 규칙](AGENTS.md) |
-| 기획·디자인 | [MVP 범위](docs/MVP.md), [디자인 방향](DESIGN.md), [관광 목록·상세](docs/CATALOG.md) |
-| 기술 설계 | [아키텍처](docs/ARCHITECTURE.md), [데이터 처리](docs/DATA.md), [프론트엔드 전환](docs/FRONTEND_MIGRATION_PLAN.md) |
-| 외부 데이터 | [TourAPI 인증키 준비](docs/API_KEY_SETUP.md) |
-| 고도화 | [관광정보·추천·일정](docs/TRAVEL_GUIDE.md), [AI 관광정보 가공 제안](docs/AI_ENRICHMENT_PLAN.md) |
-| 팀 검토 | [팀 계약 점검](docs/TEAM_COMPARISON.md), [공통 데이터 연동](docs/TEAM_DATA_INTEGRATION.md), [공통 백엔드](docs/TEAM_BACKEND.md), [공통 조회 화면](docs/TEAM_FRONTEND.md), [모노레포 개발 환경](docs/TEAM_MONOREPO.md), [관광정보 수집·검수 저장](docs/TEAM_INGESTION.md), [5차 통합 검수](docs/TEAM_INTEGRATION_QA.md), [후속 고도화 계획](docs/NEXT_ENHANCEMENT_ROADMAP.md), [AWS 준비](infra/aws/README.md), [AWS 운영 범위·비용 제안](docs/AWS_COST_AND_SCOPE.md), [결정 기록](docs/DECISIONS.md) |
-| 협업·검증 | [협업 절차](docs/CONTRIBUTING.md), [검증 기준](docs/TESTING.md) |
+전체 문서는 [docs 문서 목차](docs/README.md)에서 확인할 수 있습니다.
+
+- [기획·요구사항](docs/01_planning/MVP.md)
+- [기술 아키텍처](docs/02_architecture/ARCHITECTURE.md) · [폴더 구조](docs/02_architecture/PROJECT_STRUCTURE.md)
+- [데이터 수집·가공](docs/03_data/TEAM_INGESTION.md)
+- [프론트엔드·백엔드](docs/04_development/TEAM_BACKEND.md)
+- [고도화 계획](docs/05_enhancement/NEXT_ENHANCEMENT_ROADMAP.md)
+- [인프라·비용](docs/06_infrastructure/AWS_COST_AND_SCOPE.md)
+- [통합 검증](docs/07_testing/TEAM_INTEGRATION_QA.md)
+- [협업·의사결정](docs/08_collaboration/DECISIONS.md)
 
 전체 빌드·타입 검사: `pnpm check`. 임시 PostgreSQL 통합 검증: `pnpm verify:integration` (PostgreSQL CLI와 Bash 필요).
 

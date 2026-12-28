@@ -28,6 +28,6 @@ flowchart LR
 
 ## 팀 공통 계약 검토
 
-초기 npm Workspaces와 로컬 HTTP, SQLite는 회귀 검증용으로 유지합니다. NestJS, GraphQL, PostgreSQL/Prisma, pnpm·Turborepo는 개인 검토용 후보에 구현했습니다. 팀 최종 계약 및 Docker·클라우드 실제 운영은 별도 합의 후 검증합니다. 공통 계약은 콘텐츠 ID·유형·날짜·언어·이미지, 목록·상세 응답, 인증 및 댓글 권한, 실패·중복 처리, 디자인 토큰, 환경변수 및 배포를 검토하고 [결정 기록](DECISIONS.md)과 테스트에 반영합니다.
+초기 npm Workspaces와 로컬 HTTP, SQLite는 회귀 검증용으로 유지합니다. NestJS, GraphQL, PostgreSQL/Prisma, pnpm·Turborepo는 개인 검토용 후보에 구현했습니다. 팀 최종 계약 및 Docker·클라우드 실제 운영은 별도 합의 후 검증합니다. 공통 계약은 콘텐츠 ID·유형·날짜·언어·이미지, 목록·상세 응답, 인증 및 댓글 권한, 실패·중복 처리, 디자인 토큰, 환경변수 및 배포를 검토하고 [결정 기록](../08_collaboration/DECISIONS.md)과 테스트에 반영합니다.
 
-5차 5단계 공통 PostgreSQL 후보에는 원문·검수 상태 TourSource와 비공개 Content의 1:1 저장, 수동 제목 승인 및 GraphQL 공개 경로를 연결했다. 기존 SQLite 자료와 혼용하지 않는다. [수집·검수 설계](TEAM_INGESTION.md) 참고.
+5차 5단계 공통 PostgreSQL 후보에는 원문·검수 상태 TourSource와 비공개 Content의 1:1 저장, 수동 제목 승인 및 GraphQL 공개 경로를 연결했다. 기존 SQLite 자료와 혼용하지 않는다. [수집·검수 설계](../03_data/TEAM_INGESTION.md) 참고.

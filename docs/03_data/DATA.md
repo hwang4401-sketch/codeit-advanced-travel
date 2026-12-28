@@ -29,7 +29,7 @@ node scripts/review-tour.js draft <id> <sourceRevision> "<영어 제목>"
 node scripts/review-tour.js approve <id> <reviewToken>
 ```
 
-show 명령으로 원문 및 초안을 확인하고 현재 원문 버전을 사용합니다. approve는 사람이 번역의 정확성을 확인한 뒤 실행합니다. 테스트에서는 임시 DB만 사용했습니다. 실데이터 공개, 자동 번역 및 정보 가공은 [AI 고도화 제안](AI_ENRICHMENT_PLAN.md)과 팀 검토를 거쳐 진행합니다.
+show 명령으로 원문 및 초안을 확인하고 현재 원문 버전을 사용합니다. approve는 사람이 번역의 정확성을 확인한 뒤 실행합니다. 테스트에서는 임시 DB만 사용했습니다. 실데이터 공개, 자동 번역 및 정보 가공은 [AI 고도화 제안](../05_enhancement/AI_ENRICHMENT_PLAN.md)과 팀 검토를 거쳐 진행합니다.
 
 ## 관광 위치 정보 — 2026-12-28
 - 목록 응답의 mapx(경도)·mapy(위도)를 입력 후보로 처리한다. 실응답의 실제 형식 및 일치 여부는 아직 미검증이며, 숫자·범위·누락을 검증한다.

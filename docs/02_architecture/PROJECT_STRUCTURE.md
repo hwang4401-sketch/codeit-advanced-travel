@@ -3,7 +3,7 @@
 현재 Git에서 관리하는 코드와 문서를 기준으로 정리합니다. 기능별 책임을 분리한 모노레포이며 폴더를 임의 이동하지 않았습니다.
 
 ```text
-codeit-advanced-travel/
+codeit-advanced-travel-monorepo/
 ├── .github/workflows/ci.yml       # PR 자동 테스트
 ├── apps/
 │   ├── api/
@@ -62,19 +62,36 @@ codeit-advanced-travel/
 │   ├── travel-planner.test.js     # 추천·일정 검증
 │   └── tour-translation.test.js   # 번역·검수 및 CLI 검증
 ├── docs/
-│   ├── PROJECT_STRUCTURE.md
-│   ├── MVP.md
-│   ├── ARCHITECTURE.md
-│   ├── CATALOG.md
-│   ├── DATA.md
-│   ├── API_KEY_SETUP.md
-│   ├── FRONTEND_MIGRATION_PLAN.md
-│   ├── TRAVEL_GUIDE.md
-│   ├── AI_ENRICHMENT_PLAN.md
-│   ├── TEAM_COMPARISON.md
-│   ├── CONTRIBUTING.md
-│   ├── DECISIONS.md
-│   └── TESTING.md
+│   ├── README.md                 # 문서 목차 및 발표 순서
+│   ├── 01_planning/  # 기획·요구사항
+│   │   ├── MVP.md
+│   │   └── CATALOG.md
+│   ├── 02_architecture/  # 기술 아키텍처
+│   │   ├── ARCHITECTURE.md
+│   │   ├── PROJECT_STRUCTURE.md
+│   │   └── TEAM_MONOREPO.md
+│   ├── 03_data/  # 데이터 수집·가공
+│   │   ├── DATA.md
+│   │   ├── API_KEY_SETUP.md
+│   │   ├── TEAM_INGESTION.md
+│   │   └── TEAM_DATA_INTEGRATION.md
+│   ├── 04_development/  # 프론트엔드·백엔드
+│   │   ├── TEAM_FRONTEND.md
+│   │   ├── TEAM_BACKEND.md
+│   │   ├── TEAM_COMPARISON.md
+│   │   └── FRONTEND_MIGRATION_PLAN.md
+│   ├── 05_enhancement/  # 기능 고도화
+│   │   ├── TRAVEL_GUIDE.md
+│   │   ├── AI_ENRICHMENT_PLAN.md
+│   │   └── NEXT_ENHANCEMENT_ROADMAP.md
+│   ├── 06_infrastructure/  # 인프라·배포
+│   │   └── AWS_COST_AND_SCOPE.md
+│   ├── 07_testing/  # 검증·품질관리
+│   │   ├── TESTING.md
+│   │   └── TEAM_INTEGRATION_QA.md
+│   └── 08_collaboration/  # 협업·의사결정
+│       ├── CONTRIBUTING.md
+│       └── DECISIONS.md
 ├── README.md                     # 프로젝트 시작점
 ├── AGENTS.md                     # 개발·AI 작업 규칙
 ├── DESIGN.md                     # 시각적 설계 방향
@@ -90,6 +107,6 @@ codeit-advanced-travel/
 
 ## 개발자가 먼저 읽을 순서
 
-[README](../README.md) → [MVP](MVP.md) → [기술 설계](ARCHITECTURE.md) → [데이터 처리](DATA.md) → [협업](CONTRIBUTING.md) → [검증](TESTING.md).
+[README](../../README.md) → [MVP](../01_planning/MVP.md) → [기술 설계](ARCHITECTURE.md) → [데이터 처리](../03_data/DATA.md) → [협업](../08_collaboration/CONTRIBUTING.md) → [검증](../07_testing/TESTING.md).
 
 폴더 구조는 개인 MVP의 현재 구현이며 팀 최종 프레임워크 및 레이어 구조와 동일하다고 가정하지 않습니다.
