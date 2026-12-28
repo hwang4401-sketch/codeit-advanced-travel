@@ -77,6 +77,17 @@ try {
   for(const id of ['preview-private','preview-pending','missing']){
     page=await read('/explore/'+id,'en');assert.equal(page.status,404,id);
   }
+  // Source-derived data approved through the PostgreSQL operator pipeline (not seeded public fixtures).
+  page=await read('/explore?region=Ulsan&q=Pipeline','en');
+  assert.match(page.body,/Synthetic Pipeline Festival Revised/);
+  page=await read('/explore/tour-81001','ko');
+  assert.equal(page.status,200);assert.match(page.body,/합성 연동 축제 수정/);
+  assert.doesNotMatch(page.body,/example\.invalid\/source\.jpg/);
+  page=await read('/explore?type=place&region=Busan&q=Pipeline','en');
+  assert.match(page.body,/Synthetic Pipeline Place/);
+  page=await read('/explore/tour-81003','en');
+  assert.equal(page.status,404);
+  console.log('PASS: ingested approved TourAPI fixtures rendered in Korean/English and pending detail hidden');
   page=await read('/explore?region=Gyeonggi','en');
   const next=page.body.match(/href="([^"]*cursor=[^"]+)"/);
   assert.ok(next,'No next cursor link');
