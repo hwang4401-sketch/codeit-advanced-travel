@@ -56,7 +56,7 @@ pnpm --filter @nori/frontend dev
 - [고도화 계획](docs/05_enhancement/NEXT_ENHANCEMENT_ROADMAP.md)
 - [인프라·비용](docs/06_infrastructure/AWS_COST_AND_SCOPE.md)
 - [통합 검증](docs/07_testing/TEAM_INTEGRATION_QA.md)
-- [협업·의사결정](docs/08_collaboration/DECISIONS.md)
+- [협업·의사결정](docs/08_collaboration/DECISIONS.md) · [문서 관리 가이드](docs/08_collaboration/DOCUMENTATION_GUIDE.md)
 
 전체 빌드·타입 검사: `pnpm check`. 임시 PostgreSQL 통합 검증: `pnpm verify:integration` (PostgreSQL CLI와 Bash 필요).
 

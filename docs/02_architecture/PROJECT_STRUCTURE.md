@@ -91,7 +91,8 @@ codeit-advanced-travel-monorepo/
 │   │   └── TEAM_INTEGRATION_QA.md
 │   └── 08_collaboration/  # 협업·의사결정
 │       ├── CONTRIBUTING.md
-│       └── DECISIONS.md
+│       ├── DECISIONS.md
+│       └── DOCUMENTATION_GUIDE.md
 ├── README.md                     # 프로젝트 시작점
 ├── AGENTS.md                     # 개발·AI 작업 규칙
 ├── DESIGN.md                     # 시각적 설계 방향
