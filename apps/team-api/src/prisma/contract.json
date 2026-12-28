@@ -11,6 +11,10 @@
     "ContentImage": {
       "model": "ContentImage",
       "namespace": "public"
+    },
+    "TourSource": {
+      "model": "TourSource",
+      "namespace": "public"
     }
   },
   "domain": {
@@ -52,6 +56,23 @@
               {
                 "name": "Unknown",
                 "value": "Unknown"
+              }
+            ]
+          },
+          "TourReviewStatus": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "Pending",
+                "value": "Pending"
+              },
+              {
+                "name": "Draft",
+                "value": "Draft"
+              },
+              {
+                "name": "Approved",
+                "value": "Approved"
               }
             ]
           }
@@ -248,6 +269,22 @@
                   "model": "ContentImage",
                   "namespace": "public"
                 }
+              },
+              "tourSource": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "contentId"
+                  ]
+                },
+                "to": {
+                  "model": "TourSource",
+                  "namespace": "public"
+                }
               }
             },
             "storage": {
@@ -418,6 +455,120 @@
               },
               "namespaceId": "public",
               "table": "ContentImage"
+            }
+          },
+          "TourSource": {
+            "fields": {
+              "contentId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "rawJson": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "reviewStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "TourReviewStatus",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "reviewToken": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "sourceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "sourceModifiedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "sourceRevision": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "titleEnDraft": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "content": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "contentId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Content",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "contentId": {
+                  "column": "contentId"
+                },
+                "rawJson": {
+                  "column": "rawJson"
+                },
+                "reviewStatus": {
+                  "column": "reviewStatus"
+                },
+                "reviewToken": {
+                  "column": "reviewToken"
+                },
+                "sourceId": {
+                  "column": "sourceId"
+                },
+                "sourceModifiedAt": {
+                  "column": "sourceModifiedAt"
+                },
+                "sourceRevision": {
+                  "column": "sourceRevision"
+                },
+                "titleEnDraft": {
+                  "column": "titleEnDraft"
+                }
+              },
+              "namespaceId": "public",
+              "table": "TourSource"
             }
           }
         }
@@ -667,6 +818,104 @@
                 ]
               },
               "uniques": []
+            },
+            "TourSource": {
+              "checks": [
+                {
+                  "expression": "\"reviewStatus\" IN ('Pending', 'Draft', 'Approved')",
+                  "name": "TourSource_reviewStatus_check_0280e4f5",
+                  "prefix": "TourSource_reviewStatus_check"
+                }
+              ],
+              "columns": {
+                "contentId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "rawJson": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "reviewStatus": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "Pending"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "TourReviewStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "reviewToken": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "sourceId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "sourceModifiedAt": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "sourceRevision": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "titleEnDraft": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "unique": [
+                      "contentId"
+                    ]
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "contentId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "TourSource"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Content"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "sourceId"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "contentId"
+                  ]
+                }
+              ]
             }
           },
           "valueSet": {
@@ -686,6 +935,14 @@
                 "Type4",
                 "Unknown"
               ]
+            },
+            "TourReviewStatus": {
+              "kind": "valueSet",
+              "values": [
+                "Pending",
+                "Draft",
+                "Approved"
+              ]
             }
           }
         },
@@ -693,7 +950,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "4a5976ff973f0c1c438f516c0358b6d5a3b4cc33242631beaa44cf376dc20319"
+    "storageHash": "ff9bc80fea496dfa826b6aeb4e374aca663a9f508b2ee02d116fd2f26d523f0b"
   },
   "capabilities": {
     "postgres": {

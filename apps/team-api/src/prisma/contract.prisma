@@ -1,5 +1,5 @@
 // use prisma-8
-// Local candidate: read-only subset, not a migration for the official DB.
+// Local candidate only, not a migration for the official DB.
 enum ContentCategory {
   Event
   Place
@@ -36,6 +36,7 @@ model Content {
   longitude Float?
   viewCount Int @default(0)
   images ContentImage[]
+  tourSource TourSource?
 }
 model ContentImage {
   id String @id
@@ -45,4 +46,23 @@ model ContentImage {
   thumbnailUrl String?
   publicNuriType PublicNuriType
   sortOrder Int
+}
+
+
+// Dedicated local staging provenance; never exposed by GraphQL.
+enum TourReviewStatus {
+  Pending
+  Draft
+  Approved
+}
+model TourSource {
+  sourceId String @id
+  contentId String @unique
+  content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  sourceModifiedAt String
+  sourceRevision String
+  rawJson String
+  titleEnDraft String?
+  reviewToken String?
+  reviewStatus TourReviewStatus @default(Pending)
 }

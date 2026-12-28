@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'4a5976ff973f0c1c438f516c0358b6d5a3b4cc33242631beaa44cf376dc20319'>;
+  StorageHashBase<'ff9bc80fea496dfa826b6aeb4e374aca663a9f508b2ee02d116fd2f26d523f0b'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -289,6 +289,12 @@ type FieldTypeOverrides = {
           readonly input: 'Type1' | 'Type2' | 'Type3' | 'Type4' | 'Unknown';
         };
       };
+      readonly TourSource: {
+        readonly reviewStatus: {
+          readonly output: 'Pending' | 'Draft' | 'Approved';
+          readonly input: 'Pending' | 'Draft' | 'Approved';
+        };
+      };
     };
   };
 };
@@ -317,6 +323,12 @@ type ColumnTypeOverrides = {
       readonly publicNuriType: {
         readonly output: 'Type1' | 'Type2' | 'Type3' | 'Type4' | 'Unknown';
         readonly input: 'Type1' | 'Type2' | 'Type3' | 'Type4' | 'Unknown';
+      };
+    };
+    readonly TourSource: {
+      readonly reviewStatus: {
+        readonly output: 'Pending' | 'Draft' | 'Approved';
+        readonly input: 'Pending' | 'Draft' | 'Approved';
       };
     };
   };
@@ -362,7 +374,8 @@ export namespace Models {
     usageHoursKo: FieldOutputTypes['public']['Content']['usageHoursKo'];
     viewCount: FieldOutputTypes['public']['Content']['viewCount'];
     images: public_ContentImage[];
-    readonly [RelationKeys]?: 'images';
+    tourSource: public_TourSource | null;
+    readonly [RelationKeys]?: 'images' | 'tourSource';
   };
   export type public_ContentImage = {
     contentId: FieldOutputTypes['public']['ContentImage']['contentId'];
@@ -374,12 +387,25 @@ export namespace Models {
     content: public_Content;
     readonly [RelationKeys]?: 'content';
   };
+  export type public_TourSource = {
+    contentId: FieldOutputTypes['public']['TourSource']['contentId'];
+    rawJson: FieldOutputTypes['public']['TourSource']['rawJson'];
+    reviewStatus: FieldOutputTypes['public']['TourSource']['reviewStatus'];
+    reviewToken: FieldOutputTypes['public']['TourSource']['reviewToken'];
+    sourceId: FieldOutputTypes['public']['TourSource']['sourceId'];
+    sourceModifiedAt: FieldOutputTypes['public']['TourSource']['sourceModifiedAt'];
+    sourceRevision: FieldOutputTypes['public']['TourSource']['sourceRevision'];
+    titleEnDraft: FieldOutputTypes['public']['TourSource']['titleEnDraft'];
+    content: public_Content;
+    readonly [RelationKeys]?: 'content';
+  };
 }
 
 export declare const models: {
   public: {
     Content: Models.public_Content;
     ContentImage: Models.public_ContentImage;
+    TourSource: Models.public_TourSource;
   };
 };
 
@@ -621,6 +647,79 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly TourSource: {
+              columns: {
+                readonly contentId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly rawJson: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly reviewStatus: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'Pending'>;
+                  };
+                  readonly many: false;
+                };
+                readonly reviewToken: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly sourceId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly sourceModifiedAt: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly sourceRevision: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly titleEnDraft: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['sourceId'] };
+              uniques: readonly [{ readonly columns: readonly ['contentId'] }];
+              indexes: readonly [];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'TourSource';
+                    readonly columns: readonly ['contentId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Content';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
           };
           readonly valueSet: {
             readonly ContentCategory: {
@@ -630,6 +729,10 @@ type ContractBase = Omit<
             readonly PublicNuriType: {
               readonly kind: 'valueSet';
               readonly values: readonly ['Type1', 'Type2', 'Type3', 'Type4', 'Unknown'];
+            };
+            readonly TourReviewStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['Pending', 'Draft', 'Approved'];
             };
           };
         };
@@ -646,6 +749,10 @@ type ContractBase = Omit<
     readonly ContentImage: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'ContentImage';
+    };
+    readonly TourSource: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'TourSource';
     };
   };
   readonly domain: {
@@ -767,6 +874,18 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['contentId'];
                 };
               };
+              readonly tourSource: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'TourSource';
+                };
+                readonly cardinality: '1:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['contentId'];
+                };
+              };
             };
             readonly storage: {
               readonly table: 'Content';
@@ -852,6 +971,70 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly TourSource: {
+            readonly fields: {
+              readonly contentId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly rawJson: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly reviewStatus: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly reviewToken: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly sourceId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly sourceModifiedAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly sourceRevision: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly titleEnDraft: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly content: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Content';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['contentId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'TourSource';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly contentId: { readonly column: 'contentId' };
+                readonly rawJson: { readonly column: 'rawJson' };
+                readonly reviewStatus: { readonly column: 'reviewStatus' };
+                readonly reviewToken: { readonly column: 'reviewToken' };
+                readonly sourceId: { readonly column: 'sourceId' };
+                readonly sourceModifiedAt: { readonly column: 'sourceModifiedAt' };
+                readonly sourceRevision: { readonly column: 'sourceRevision' };
+                readonly titleEnDraft: { readonly column: 'titleEnDraft' };
+              };
+            };
+          };
         };
         readonly enum: {
           readonly ContentCategory: {
@@ -871,6 +1054,14 @@ type ContractBase = Omit<
               { readonly name: 'Unknown'; readonly value: 'Unknown' },
             ];
           };
+          readonly TourReviewStatus: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'Pending'; readonly value: 'Pending' },
+              { readonly name: 'Draft'; readonly value: 'Draft' },
+              { readonly name: 'Approved'; readonly value: 'Approved' },
+            ];
+          };
         };
         readonly enumMemberTypes?: {
           readonly ContentCategory: readonly [
@@ -883,6 +1074,11 @@ type ContractBase = Omit<
             { readonly name: 'Type3'; readonly value: 'Type3' },
             { readonly name: 'Type4'; readonly value: 'Type4' },
             { readonly name: 'Unknown'; readonly value: 'Unknown' },
+          ];
+          readonly TourReviewStatus: readonly [
+            { readonly name: 'Pending'; readonly value: 'Pending' },
+            { readonly name: 'Draft'; readonly value: 'Draft' },
+            { readonly name: 'Approved'; readonly value: 'Approved' },
           ];
         };
       };
