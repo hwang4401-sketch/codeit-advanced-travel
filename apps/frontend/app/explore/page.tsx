@@ -1,6 +1,6 @@
 import { getLocale, tr } from '../i18n';
 import { isTeamPreview, previewReader, teamRegions } from '../catalog-preview';
-import { action, cardBody, cardLink, cardMedia, cardTitle, catalogGrid, catalogMeta, catalogNotice, catalogToolbar, description, placeMedia, searchButton, searchField, searchInput, tabLink, title } from '../styles.css';
+import { action, cardBody, cardLink, cardMedia, cardTitle, catalogGrid, catalogFilters, catalogMeta, catalogNotice, catalogToolbar, description, placeMedia, searchButton, searchField, searchFieldWide, searchInput, tabLink, title } from '../styles.css';
 
 type CatalogItem = { id: string; type: 'event' | 'place'; title: string; region: string | null; start?: string | null; end?: string | null; description?: string | null; isOngoing?: boolean | null };
 type CatalogResponse = { mode?: string; items: CatalogItem[]; total?: number; nextOffset?: number | null; nextCursor?: string | null };
@@ -46,9 +46,9 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       <a className={tabLink} href={categoryUrl("event")} aria-current={type === 'event' ? 'page' : undefined}>{t('Festivals & events')}</a>
       <a className={tabLink} href={categoryUrl("place")} aria-current={type === 'place' ? 'page' : undefined}>{t('Places')}</a>
     </nav>
-    <form action="/explore" className={catalogToolbar} role="search">
+    <form action="/explore" className={catalogFilters} role="search">
       <input type="hidden" name="type" value={type} />
-      <label className={searchField}>{t("Search")} <input className={searchInput} name="q" defaultValue={q} placeholder={t("Search destinations")} maxLength={100} /></label>
+      <label className={searchFieldWide}>{t("Search")} <input className={searchInput} name="q" defaultValue={q} placeholder={t("Search destinations")} maxLength={100} /></label>
       <label className={searchField}>{t("Region")} <select className={searchInput} name="region" defaultValue={region}><option value="">{t('All regions')}</option>{regions.map(r=><option key={r} value={r}>{t(r)}</option>)}</select></label>
       {team&&type==='event'&&<><label className={searchField}>{t('From')} <input className={searchInput} type="date" name="from" defaultValue={from}/></label><label className={searchField}>{t('To')} <input className={searchInput} type="date" name="to" defaultValue={to}/></label></>}
       <button className={searchButton} type="submit">{t('Search')}</button>

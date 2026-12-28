@@ -8,6 +8,7 @@ import net from 'node:net';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../dist/app.module.js';
 import { createApi } from '../../api/server.js';
+import { verifyBrowser } from './verify-browser.js';
 
 const app=await NestFactory.create(AppModule,{logger:false,abortOnError:false});
 const frontend=fileURLToPath(new URL('../../frontend/',import.meta.url));
@@ -53,6 +54,14 @@ try {
     await Promise.race([once(process,'SIGINT'),once(process,'SIGTERM'),once(child,'exit')]);
     process.exitCode=0;
   } else {
+  // Preserve the browser origin and safe search path on locale changes.
+  for(const [referer,expected] of [[web+'/explore?region=Ulsan&q=Pipeline','/explore?region=Ulsan&q=Pipeline'],
+    [web+'//example.invalid','/'],['https://example.invalid/explore','/']]){
+    const localized=await fetch(web+'/language?lang=en',{redirect:'manual',headers:{referer}});
+    assert.equal(localized.status,303);assert.equal(localized.headers.get('location'),expected);
+    assert.match(localized.headers.get('set-cookie'),/nori_locale=en/);
+  }
+  if(process.env.NORI_VERIFY_BROWSER==='yes')await verifyBrowser(web);
   let page=await read('/explore?region=Seoul');
   assert.equal(page.status,200);
   assert.match(page.body,/예시 진행/);
