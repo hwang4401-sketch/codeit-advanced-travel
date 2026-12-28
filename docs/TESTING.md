@@ -21,3 +21,5 @@ pnpm verify:integration
 기능별 검증 후 커밋·푸시·PR을 작성하며, 미확인 범위를 명시합니다. 5차 4단계 CI 후보는 Node 24 및 pnpm의 고정 잠금파일 설치, 자동 테스트, 빌드, 타입 검사, DB 런타임 가드 및 임시 PostgreSQL 기반 양쪽 API 경로를 검증합니다. GitHub Actions 실행은 별도 PR 또는 수동 실행이 필요합니다. [모노레포 개발 환경](TEAM_MONOREPO.md) 참고.
 
 5차 5단계: 합성 관광 API 응답부터 PostgreSQL 원문 저장·검수·공개 GraphQL 및 Next.js SSR까지 실제 로컬 검증. 전체 자동 테스트 59개 통과. [세부 검증](TEAM_INGESTION.md).
+
+5차 6단계: Node 24.24.0 전체 59개 테스트, 빌드·타입 검사, 런타임 가드 11개 및 임시 PostgreSQL 목록 경계 검증, 실제 Chrome 헤드리스 회귀 통과. 실물 기기·운영은 미검증. [검증 결과](TEAM_INTEGRATION_QA.md).
